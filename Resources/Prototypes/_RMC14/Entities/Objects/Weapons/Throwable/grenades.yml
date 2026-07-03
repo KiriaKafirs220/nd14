@@ -33,6 +33,7 @@
       - Xeno
   - type: RMCThrowCooldown
     duration: 0.5
+  - type: PassageThrowable
 
 - type: entity
   abstract: true

@@ -126,6 +126,7 @@
     whitelist:
       components:
       - Xeno
+  - type: PassageThrowable
 
 - type: entity
   parent: CMFlare

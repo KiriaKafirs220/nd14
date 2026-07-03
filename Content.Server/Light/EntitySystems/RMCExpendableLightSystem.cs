@@ -1,3 +1,4 @@
+using Content.Shared._RMC14.Ladder;
 using Content.Shared._RMC14.Light;
 using Content.Shared.Examine;
 using Content.Shared.Explosion.EntitySystems;
@@ -22,6 +23,7 @@ namespace Content.Server.Light.EntitySystems
 
             SubscribeLocalEvent<ExpendableLightComponent, ExaminedEvent>(OnExpendableLightExamined);
             SubscribeLocalEvent<ExpendableLightComponent, GrenadeContentThrownEvent>(OnGrenadeContentThrown);
+            SubscribeLocalEvent<ExpendableLightComponent, MovedThroughPassageEvent>(OnMovedByLadder);
         }
 
         /// <summary>
@@ -52,6 +54,13 @@ namespace Content.Server.Light.EntitySystems
                 EnsureComp<RMCActiveExpendableLightComponent>(ent);
             else
                 RemCompDeferred<RMCActiveExpendableLightComponent>(ent);
+        }
+
+        private void OnMovedByLadder(Entity<ExpendableLightComponent> ent, ref MovedThroughPassageEvent args)
+        {
+            if (!ent.Comp.PickupWhileOn)
+                _physics.SetBodyType(ent, BodyType.Static);
+            _light.TryActivate((ent.Owner, ent.Comp));
         }
     }
 }
