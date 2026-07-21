@@ -10,6 +10,8 @@ using Content.Shared._RMC14.Pointing;
 using Content.Shared._RMC14.Recommendation;
 using Content.Shared._RMC14.Roles;
 using Content.Shared._RMC14.Tracker;
+using Content.Shared._RMC14.Actions;
+using Content.Shared.Actions;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Bed.Cryostorage;
@@ -64,6 +66,7 @@ public sealed partial class SquadSystem : EntitySystem
     [Dependency] private SharedRMCBanSystem _rmcBan = default!;
     [Dependency] private SharedRMCChatSystem _rmcChat = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
 
     private static readonly ProtoId<JobPrototype> SquadLeaderJob = "CMSquadLeader";
     private static readonly ProtoId<JobPrototype> IntelOfficerJob = "CMIntelOfficer";
@@ -252,6 +255,9 @@ public sealed partial class SquadSystem : EntitySystem
     {
         // Disable recommendation ability when squad leader is demoted
         _awardRecommendation.SetCanRecommend(ent, false);
+
+        if (ent.Comp.CommandSpeechAction is { } action)
+        _actions.RemoveAction(ent.Owner, action);
     }
 
     private void OnSquadLeaderTerminating(Entity<SquadLeaderComponent> ent, ref EntityTerminatingEvent args)
