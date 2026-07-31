@@ -137,6 +137,11 @@
   parent: CMXenoRunnerBase
   id: CMXenoRunner
   components:
+  - type: RMCKeybindActions
+    actions:
+      XenoPrimaryOne: [ ActionXenoLeap ]
+      XenoPrimaryTwo: [ ActionXenoBoneChips ]
+      XenoPrimaryThree: [ ActionXenoZoom ]
   - type: GuideHelp
     guides:
     - RMCGuideRoleRunner
@@ -177,6 +182,10 @@
   id: RMCXenoRunnerAcider
   suffix: Acider
   components:
+  - type: RMCKeybindActions
+    actions:
+      XenoPrimaryOne: [ ActionXenoAcidAcider ]
+      XenoPrimaryTwo: [ ActionXenoForTheHive ]
   - type: Sprite
     sprite: _CM/Mobs/Xenos/Tier1/Runner/acider_runner.rsi # nd sprite change
     layers:

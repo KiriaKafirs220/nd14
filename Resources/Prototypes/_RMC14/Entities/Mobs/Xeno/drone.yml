@@ -119,6 +119,13 @@
   parent: CMXenoDroneBase
   id: CMXenoDrone
   components:
+  - type: RMCKeybindActions
+    actions:
+      XenoPrimaryOne: [ ActionXenoPlantWeeds ]
+      XenoPrimaryTwo: [ ActionXenoChooseStructure ]
+      XenoPrimaryThree: [ ActionXenoSecreteStructure ]
+      XenoPrimaryFour: [ ActionXenoTransferPlasma ]
+      XenoPrimaryFive: [ ActionXenoOrderConstruction ]
   - type: GuideHelp
     guides:
     - RMCGuideRoleDrone
@@ -165,6 +172,13 @@
   id: CMXenoDroneGardener
   suffix: Gardener
   components:
+  - type: RMCKeybindActions
+    actions:
+      XenoPrimaryOne: [ ActionXenoPlantWeeds ]
+      XenoPrimaryTwo: [ ActionXenoPlantWeedsHardy ]
+      XenoPrimaryThree: [ ActionXenoResinSurge ]
+      XenoPrimaryFour: [ ActionXenoFruitPlant ]
+      XenoPrimaryFive: [ ActionXenoFruitChoose ]
   - type: Sprite
     sprite: _CM/Mobs/Xenos/Tier1/Drone/gardener_drone.rsi # nd sprite change
     layers:
@@ -231,6 +245,13 @@
   id: CMXenoDroneHealer
   suffix: Healer
   components:
+  - type: RMCKeybindActions
+    actions:
+      XenoPrimaryOne: [ ActionXenoPlantWeeds ]
+      XenoPrimaryTwo: [ ActionXenoFruitPlantLesser ]
+      XenoPrimaryThree: [ ActionXenoApplySalve ]
+      XenoPrimaryFour: [ ActionXenoHealerDroneTransferPlasma ]
+      XenoPrimaryFive: [ ActionXenoSacrifice ]
   - type: Sprite
     sprite: _CM/Mobs/Xenos/Tier1/Drone/healer_drone.rsi # nd sprite change
     layers:

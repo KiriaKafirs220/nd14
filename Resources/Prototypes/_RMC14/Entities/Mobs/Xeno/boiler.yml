@@ -177,6 +177,13 @@
   parent: CMXenoBoiler
   id: RMCXenoBoiler
   components:
+  - type: RMCKeybindActions
+    actions:
+      XenoPrimaryOne: [ ActionXenoBombard ]
+      XenoPrimaryTwo: [ ActionXenoToggleGasType ]
+      XenoPrimaryThree: [ ActionXenoSprayAcidBoiler ]
+      XenoPrimaryFour: [ ActionXenoZoom ]
+      XenoPrimaryFive: [ ActionXenoAcidShroud ]
   - type: Xeno
     actionIds:
     - ActionXenoRest
@@ -204,6 +211,12 @@
   id: RMCXenoBoilerSapper
   suffix: Trapper # nd name change
   components:
+  - type: RMCKeybindActions
+    actions:
+      XenoPrimaryOne: [ ActionXenoDeployTraps ]
+      XenoPrimaryTwo: [ ActionXenoAcidMine ]
+      XenoPrimaryThree: [ ActionXenoAcidShotgun ]
+      XenoPrimaryFour: [ ActionXenoZoom ]
   - type: Sprite
     sprite: _CM/Mobs/Xenos/Tier3/Boiler/boiler_trapper.rsi # nd sprite change
   - type: Xeno
