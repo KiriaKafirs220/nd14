@@ -3,7 +3,7 @@
 - type: species
   id: Avali
   name: species-name-avali
-  roundStart: true
+  roundStart: false # nd remove species
   prototype: CMMobAvali
   sprites: MobAvaliSprites
   markingLimits: MobAvaliMarkingLimits
