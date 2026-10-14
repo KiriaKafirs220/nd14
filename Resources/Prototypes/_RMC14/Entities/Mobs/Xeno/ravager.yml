@@ -15,7 +15,7 @@
     guides:
     - RMCGuideRoleRavager
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Ravager/ravager.rsi
+    sprite: _CM/Mobs/Xenos/Tier3/Ravager/ravager.rsi # nd sprite change
     layers:
     - map: [ "enum.XenoVisualLayers.Base", "enum.XenoShardVisualLayers.Base" ]
       state: alive
@@ -182,7 +182,7 @@
   suffix: Berserker
   components:
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Ravager/berserker_ravager.rsi
+    sprite: _CM/Mobs/Xenos/Tier3/Ravager/berserker_ravager.rsi # nd sprite change
   - type: XenoCappedPheromones
     cappedPheromones:
       Frenzy: 2.9
@@ -258,7 +258,7 @@
   suffix: Hedgehog
   components:
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Ravager/hedgehog_ravager.rsi
+    sprite: _CM/Mobs/Xenos/Tier3/Ravager/hedgehog_ravager.rsi # nd sprite change
   - type: Xeno
     actionIds:
     - ActionXenoRest

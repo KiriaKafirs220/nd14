@@ -106,7 +106,7 @@
     guides:
     - RMCGuideRoleHivelord
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Hivelord/hivelord.rsi
+    sprite: _CM/Mobs/Xenos/Tier2/Hivelord/hivelord.rsi # nd sprite change
   - type: Xeno
     role: CMXenoHivelord
     actionIds:
@@ -161,7 +161,7 @@
   components:
   - type: CanBuildThickFromConstructNode
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Hivelord/resin_whisperer_hivelord.rsi
+    sprite: _CM/Mobs/Xenos/Tier2/Hivelord/resin_whisperer_hivelord.rsi # nd sprite change
   - type: Xeno
     role: CMXenoHivelord
     actionIds:
@@ -219,7 +219,7 @@
     guides:
     - RMCGuideRoleDesigner
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Hivelord/designer_hivelord.rsi
+    sprite: _CM/Mobs/Xenos/Tier2/Hivelord/designer_hivelord.rsi # nd sprite change
   - type: Xeno
     role: CMXenoHivelord
     actionIds:

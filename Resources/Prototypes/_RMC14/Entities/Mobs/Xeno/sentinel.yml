@@ -15,7 +15,8 @@
     guides:
     - RMCGuideRoleSentinel
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Sentinel/sentinel.rsi
+    sprite: _CM/Mobs/Xenos/Tier1/Sentinel/sentinel.rsi # nd sprite change
+    offset: 0, 0.2 # nd sprite change
   - type: MobState
     allowedStates:
     - Alive

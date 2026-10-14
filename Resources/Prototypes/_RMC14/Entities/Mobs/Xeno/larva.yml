@@ -10,7 +10,7 @@
     guides:
     - RMCGuideRoleDrone
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Larva/larva.rsi
+    sprite: _CM/Mobs/Xenos/Tier0/Larva/larva.rsi # nd sprite change
   - type: FiremanCarriable
     canThrow: true
     carrierWhitelist:

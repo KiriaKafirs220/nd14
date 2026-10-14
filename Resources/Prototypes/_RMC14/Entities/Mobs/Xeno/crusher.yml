@@ -15,7 +15,7 @@
     guides:
     - RMCGuideRoleCrusher
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Crusher/crusher.rsi
+    sprite: _CM/Mobs/Xenos/Tier3/Crusher/crusher.rsi # nd sprite change
   - type: MobState
     allowedStates:
     - Alive
@@ -144,7 +144,7 @@
   suffix: Charger
   components:
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Crusher/charger_crusher.rsi
+    sprite: _CM/Mobs/Xenos/Tier3/Crusher/charger_crusher.rsi # nd sprite change
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -203,11 +203,13 @@
       types:
         Blunt: 5
         Structural: 5
-    barricadeDamagePerStage: # CM13: momentum * 22
+    barricadeDamagePerStage:
+      # CM13: momentum * 22
       types:
         Blunt: 22
         Structural: 22
-    structureDamagePerStage: # CM13: momentum * 40
+    structureDamagePerStage:
+      # CM13: momentum * 40
       types:
         Blunt: 40
         Structural: 40

@@ -113,7 +113,7 @@
     guides:
     - RMCGuideRoleCarrier
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Carrier/carrier.rsi
+    sprite: _CM/Mobs/Xenos/Tier2/Carrier/carrier.rsi # nd sprite change
     layers:
     - map: [ "enum.XenoVisualLayers.Base" ]
       state: alive
