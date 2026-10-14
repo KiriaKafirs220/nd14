@@ -17,7 +17,7 @@
     raffle:
       settings: parasiteTimeRequirement
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Parasite/parasite.rsi
+    sprite: _CM/Mobs/Xenos/Tier0/Facehugger/facehugger.rsi # nd sprite change
   - type: FiremanCarriable
     canThrow: true
     carrierWhitelist:
@@ -103,7 +103,7 @@
   - type: Clothing
     quickEquip: false
     slots: [mask]
-    sprite: _RMC14/Mobs/Xenonids/Parasite/parasite.rsi
+    sprite: _CM/Mobs/Xenos/Tier0/Facehugger/facehugger.rsi # nd sprite change
   - type: HideLayerClothing
     slots:
     - Snout
@@ -182,7 +182,7 @@
     description: rmc-xeno-watcher-description
     popup: rmc-xeno-watcher-popup
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Parasite/watcher_parasite.rsi
+    sprite: _CM/Mobs/Xenos/Tier0/Facehugger/watcher_facehugger.rsi # nd sprite change
   - type: XenoZoom
     zoom: 1.3, 1.3
     blockLeaps: true

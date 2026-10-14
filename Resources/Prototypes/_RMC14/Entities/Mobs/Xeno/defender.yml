@@ -12,7 +12,7 @@
   description: An alien with an armored crest.
   components:
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Defender/defender.rsi
+    sprite: _CM/Mobs/Xenos/Tier1/Defender/defender.rsi # nd sprite change
   - type: MobState
     allowedStates:
     - Alive
@@ -71,17 +71,16 @@
       groups:
         Brute: 36
     soundHit:
-        collection: Punch
-        params:
-          variation: 0.15
+      collection: Punch
+      params:
+        variation: 0.15
     hitAnimationId: RMCEffectSlam
   - type: Tackle
     max: 4
   - type: Fixtures
     fixtures:
       fix1:
-        shape:
-          !type:PhysShapeCircle
+        shape: !type:PhysShapeCircle
           radius: 0.35
         density: 185
         mask:
@@ -91,8 +90,7 @@
         layer:
         - MobLayer
       fix2:
-        shape:
-          !type:PhysShapeCircle
+        shape: !type:PhysShapeCircle
           radius: 0.45
         density: 185
         layer:
@@ -144,7 +142,7 @@
   suffix: Steelcrest
   components:
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Defender/steelcrest_defender.rsi
+    sprite: _CM/Mobs/Xenos/Tier1/Defender/steelcrest_defender.rsi # nd sprite change
   - type: Xeno
     actionIds:
     - ActionXenoRest

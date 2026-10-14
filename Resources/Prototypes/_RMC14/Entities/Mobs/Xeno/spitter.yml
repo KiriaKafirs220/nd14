@@ -15,7 +15,7 @@
     guides:
     - RMCGuideRoleSpitter
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Spitter/spitter.rsi
+    sprite: _CM/Mobs/Xenos/Tier2/Spitter/spitter.rsi # nd sprite change
   - type: MobState
     allowedStates:
     - Alive
