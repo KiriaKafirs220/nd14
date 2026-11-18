@@ -18,18 +18,30 @@
   - type: Clothing
     sprite: _RMC14/Objects/Weapons/Guns/Rifles/m4spr/desert.rsi
   - type: Gun
-    shotsPerBurst: 0
+    shotsPerBurst: 2
+    burstCooldown: 0.7341
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
+    - Burst
     soundGunshot:
       path: /Audio/_RMC14/Weapons/Guns/Gunshots/gun_m4spr.ogg
   - type: RMCSelectiveFire
     baseFireModes:
     - SemiAuto
+    - Burst
     recoilUnwielded: 2
     scatterWielded: 6
     baseFireRate: 2.86
+    burstFireRateMultiplier: 5.0
+    burstScatterMult: 1
+    modifiers:
+      Burst:
+        fireDelay: 0
+        maxScatterModifier: 0
+        useBurstScatterMult: false
+        unwieldedScatterMultiplier: 2
+        shotsToMaxScatter: 8
   - type: RMCWeaponAccuracy
     accuracyMultiplier: 1.25
     accuracyMultiplierUnwielded: 0.6

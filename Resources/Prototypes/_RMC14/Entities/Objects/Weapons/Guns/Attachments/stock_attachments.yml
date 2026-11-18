@@ -997,7 +997,6 @@
     - delay: 0.6
   - type: AttachableWeaponRangedMods
     modifiers:
-    - shotsPerBurstFlat: -3
     - conditions:
         wieldedOnly: true
         activeOnly: true

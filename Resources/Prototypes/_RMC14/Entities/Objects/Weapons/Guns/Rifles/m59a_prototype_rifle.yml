@@ -26,6 +26,7 @@
     soundGunshot:
       collection: CMM54CShoot
     shotsPerBurst: 4
+    burstCooldown: 0.7111
   - type: Corrodible
     isCorrodible: false
   - type: RMCSelectiveFire
@@ -37,10 +38,11 @@
     scatterWielded: 4
     scatterUnwielded: 20
     baseFireRate: 4
+    burstFireRateMultiplier: 2.5
     burstScatterMult: 1
     modifiers:
       Burst:
-        fireDelay: 0.1665
+        fireDelay: 0
         maxScatterModifier: 10
         useBurstScatterMult: true
         unwieldedScatterMultiplier: 2

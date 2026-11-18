@@ -21,6 +21,7 @@
     enabled: true
   - type: Gun
     shotsPerBurst: 3
+    burstCooldown: 0.1556
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
@@ -37,10 +38,11 @@
     scatterWielded: 10
     scatterUnwielded: 10
     baseFireRate: 10
+    burstFireRateMultiplier: 1.25
     burstScatterMult: 5
     modifiers:
       Burst:
-        fireDelay: 0.1665
+        fireDelay: 0
         maxScatterModifier: 10
         useBurstScatterMult: true
         unwieldedScatterMultiplier: 2

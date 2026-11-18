@@ -25,6 +25,8 @@
     - SemiAuto
     - Burst
     - FullAuto
+    shotsPerBurst: 3
+    burstCooldown: 0.5333
     soundGunshot:
       collection: CMM54CShoot
   - type: RMCSelectiveFire
@@ -36,7 +38,21 @@
     scatterWielded: 6
     scatterUnwielded: 20
     baseFireRate: 4
+    burstFireRateMultiplier: 2.5
     burstScatterMult: 1
+    modifiers:
+      Burst:
+        fireDelay: 0
+        maxScatterModifier: 10.0
+        useBurstScatterMult: false
+        unwieldedScatterMultiplier: 1.5
+        shotsToMaxScatter: 3
+      FullAuto:
+        fireDelay: 0
+        maxScatterModifier: 26.0
+        useBurstScatterMult: true
+        unwieldedScatterMultiplier: 2.0
+        shotsToMaxScatter: 4
   - type: RMCWeaponAccuracy
     accuracyMultiplier: 1.3
     accuracyMultiplierUnwielded: 0.65

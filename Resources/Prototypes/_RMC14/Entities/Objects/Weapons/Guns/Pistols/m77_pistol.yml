@@ -18,6 +18,7 @@
         Blunt: 8
   - type: Gun
     shotsPerBurst: 3
+    burstCooldown: 0.63636
     availableModes:
     - SemiAuto
     - Burst
@@ -30,10 +31,11 @@
     scatterWielded: 8
     scatterUnwielded: 8
     baseFireRate: 4
+    burstFireRateMultiplier: 2.5
     burstScatterMult: 4
     modifiers:
       Burst:
-        fireDelay: 0.1665
+        fireDelay: 0
         maxScatterModifier: 10
         useBurstScatterMult: true
         unwieldedScatterMultiplier: 2
