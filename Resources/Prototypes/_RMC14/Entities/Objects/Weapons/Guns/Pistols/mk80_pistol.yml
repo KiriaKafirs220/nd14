@@ -14,6 +14,7 @@
         Blunt: 8
   - type: Gun
     shotsPerBurst: 3
+    burstCooldown: 1.3667
     availableModes:
     - SemiAuto
     - Burst
@@ -28,10 +29,11 @@
     scatterWielded: 10
     scatterUnwielded: 10
     baseFireRate: 2
+    burstFireRateMultiplier: 5.0
     burstScatterMult: 4
     modifiers:
       Burst:
-        fireDelay: 0.08 # For some reason the intended value of 0.1665 is too slow because it has a burst cooldown
+        fireDelay: 0
         maxScatterModifier: 10
         useBurstScatterMult: true
         unwieldedScatterMultiplier: 2

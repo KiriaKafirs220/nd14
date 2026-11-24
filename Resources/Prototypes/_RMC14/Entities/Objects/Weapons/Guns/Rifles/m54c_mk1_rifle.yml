@@ -26,6 +26,7 @@
     soundGunshot:
       collection: CMM54CShoot
     shotsPerBurst: 4
+    burstCooldown: 0.7111
   - type: RMCSelectiveFire
     baseFireModes:
     - SemiAuto
@@ -35,14 +36,15 @@
     scatterWielded: 4
     scatterUnwielded: 20
     baseFireRate: 4
+    burstFireRateMultiplier: 2.5
     burstScatterMult: 1
     modifiers:
       Burst:
-        fireDelay: 0.1665
-        maxScatterModifier: 10
-        useBurstScatterMult: true
-        unwieldedScatterMultiplier: 2
-        shotsToMaxScatter: 6
+        fireDelay: 0
+        maxScatterModifier: 6.0
+        useBurstScatterMult: false
+        unwieldedScatterMultiplier: 1.5
+        shotsToMaxScatter: 3
       FullAuto:
         fireDelay: 0
         maxScatterModifier: 13

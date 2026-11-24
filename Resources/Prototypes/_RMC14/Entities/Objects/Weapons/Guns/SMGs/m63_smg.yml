@@ -15,6 +15,7 @@
     sprite: _RMC14/Objects/Weapons/Guns/SMGs/m63/desert.rsi
   - type: Gun
     shotsPerBurst: 3
+    burstCooldown: 0.2
     soundGunshot:
       path: /Audio/_RMC14/Weapons/Guns/Gunshots/gun_m63.ogg
   - type: RMCSelectiveFire
@@ -27,14 +28,15 @@
     scatterWielded: 14
     scatterUnwielded: 14
     baseFireRate: 6.667
+    burstFireRateMultiplier: 1.5
     burstScatterMult: 4
     modifiers:
       Burst:
-        fireDelay: 0.0999
-        maxScatterModifier: 10
+        fireDelay: 0
+        maxScatterModifier: 8
         useBurstScatterMult: true
         unwieldedScatterMultiplier: 2
-        shotsToMaxScatter: 6
+        shotsToMaxScatter: 8
       FullAuto:
         maxScatterModifier: 3
         useBurstScatterMult: true

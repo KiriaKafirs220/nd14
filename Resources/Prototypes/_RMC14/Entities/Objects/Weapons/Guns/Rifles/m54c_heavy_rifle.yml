@@ -18,6 +18,7 @@
     - RMCWeaponRifleM54CE2
   - type: Gun
     shotsPerBurst: 5
+    burstCooldown: 0.3627
     selectedMode: FullAuto
     availableModes:
     - SemiAuto
@@ -34,14 +35,15 @@
     scatterWielded: 10
     scatterUnwielded: 20
     baseFireRate: 5
+    burstFireRateMultiplier: 1.5385
     burstScatterMult: 6
     modifiers:
       Burst:
-        fireDelay: 0.1332
-        maxScatterModifier: 10
+        fireDelay: 0
+        maxScatterModifier: 5
         useBurstScatterMult: true
         unwieldedScatterMultiplier: 2
-        shotsToMaxScatter: 6
+        shotsToMaxScatter: 12
       FullAuto:
         maxScatterModifier: 14
         useBurstScatterMult: true

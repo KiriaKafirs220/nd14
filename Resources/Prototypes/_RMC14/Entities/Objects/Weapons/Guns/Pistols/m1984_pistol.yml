@@ -13,7 +13,18 @@
     scatterWielded: 10
     scatterUnwielded: 10
     baseFireRate: 10
+    burstFireRateMultiplier: 1.25
     burstScatterMult: 5
+    modifiers:
+      Burst:
+        fireDelay: 0
+        maxScatterModifier: 10
+        useBurstScatterMult: true
+        unwieldedScatterMultiplier: 2
+        shotsToMaxScatter: 6
+  - type: Gun
+    shotsPerBurst: 3
+    burstCooldown: 0.1556
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Pistols/m1984.rsi
   - type: Clothing
