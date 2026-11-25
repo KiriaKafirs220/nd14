@@ -436,9 +436,9 @@
   name: M54C solid stock
   description: A rare stock distributed in small numbers to UNMC forces. Compatible with the M54C, this stock reduces recoil and scatter, but at a reduction to handling and agility. Also enhances the thwacking of things with the stock-end of the rifle.
   components:
-  - type: Sprite
-    sprite: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/desert.rsi
-    state: m54c-solid
+  - type: Sprite # ND
+    sprite: _ND/Objects/Weapons/Guns/Attachments/stock.rsi
+    state: m41-solid
   - type: Tag
     tags:
     - RMCAttachmentStock
@@ -472,12 +472,12 @@
       scatterFlat: 6
   - type: Appearance
   - type: ItemCamouflage
-    camouflageVariations:
-      Jungle: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/jungle.rsi
-      Desert: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/desert.rsi
-      Snow: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/snow.rsi
-      Classic: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/classic.rsi
-      Urban: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/urban.rsi
+#    camouflageVariations: # ND
+#      Jungle: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/jungle.rsi
+#      Desert: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/desert.rsi
+#      Snow: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/snow.rsi
+#      Classic: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/classic.rsi
+#      Urban: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/urban.rsi
 
 - type: entity
   parent: RMCAttachmentM54CStockSolid
@@ -504,8 +504,8 @@
   description: The standard back end of any gun starting with M54. Compatible with the M54C series, this stock reduces recoil and scatter, but at a reduction to handling and agility. Also enhances the thwacking of things with the stock-end of the rifle.
   components:
   - type: Sprite
-    sprite: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/desert.rsi
-    state: m54c-col
+    sprite: _ND/Objects/Weapons/Guns/Attachments/stock.rsi
+    state: m41-folding
   - type: Tag
     tags:
     - RMCAttachmentStock
@@ -514,11 +514,11 @@
     doAfterBreakOnMove: false
     doAfter: 0.5
     icon:
-      sprite: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/desert.rsi
-      state: m54c-col
+      sprite: _ND/Objects/Weapons/Guns/Attachments/stock.rsi
+      state: m41-folding
     iconActive:
-      sprite: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/desert.rsi
-      state: m54c-col-on
+      sprite: _ND/Objects/Weapons/Guns/Attachments/stock.rsi
+      state: m41-folding-on
     actionName: Toggle M54C Folding Stock
   - type: AttachableSizeMods
     modifiers:
@@ -554,13 +554,13 @@
       accuracyAddMult: -0.15
       recoilFlat: 2
       scatterFlat: 6
-  - type: ItemCamouflage
-    camouflageVariations:
-      Jungle: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/jungle.rsi
-      Desert: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/desert.rsi
-      Snow: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/snow.rsi
-      Classic: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/classic.rsi
-      Urban: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/urban.rsi
+#  - type: ItemCamouflage # ND
+#    camouflageVariations:
+#      Jungle: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/jungle.rsi
+#     Desert: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/desert.rsi
+#      Snow: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/snow.rsi
+#      Classic: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/classic.rsi
+#      Urban: _RMC14/Objects/Weapons/Guns/Attachments/m54_stocks/urban.rsi
 
 - type: entity
   parent: RMCAttachmentM54CStockCollapsible

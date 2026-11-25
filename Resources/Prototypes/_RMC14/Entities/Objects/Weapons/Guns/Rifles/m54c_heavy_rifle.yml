@@ -5,14 +5,14 @@
   description: A large squad support weapon capable of laying down sustained suppressing fire from a mounted position. While unstable and less accurate, it can be lugged and shot with two hands.
   components:
   - type: Sprite
-    sprite: _RMC14/Objects/Weapons/Guns/Rifles/m54ce2/desert.rsi
+    sprite: _ND/Objects/Weapons/Guns/Rifles/m41ae2/desert.rsi # ND
     layers:
     - state: base
       map: [ "enum.GunVisualLayers.Base" ]
     - state: mag-0
       map: [ "enum.GunVisualLayers.Mag" ]
   - type: Clothing
-    sprite: _RMC14/Objects/Weapons/Guns/Rifles/m54ce2/desert.rsi
+    sprite: _ND/Objects/Weapons/Guns/Rifles/m41ae2/desert.rsi # ND
   - type: Tag
     tags:
     - RMCWeaponRifleM54CE2
@@ -85,12 +85,6 @@
           - RMCAttachmentMagneticHarness
           - RMCAttachmentS5RedDotSight
           - RMCAttachmentS6ReflexSight
-      rmc-aslot-stock:
-        locked: true
-        startingAttachable: RMCAttachmentM54CE2Stock
-        whitelist:
-          tags:
-          - RMCAttachmentM54CE2Stock
       rmc-aslot-underbarrel:
         startingAttachable: RMCAttachmentBipod
         whitelist:
@@ -101,19 +95,19 @@
           - RMCAttachmentUnderbarrelExtinguisher
           - RMCAttachmentFlashlightGrip
           - RMCAttachmentVerticalGrip
-  - type: AttachableHolderVisuals
+  - type: AttachableHolderVisuals # ND
     offsets:
-      rmc-aslot-barrel: 0.75, 0.03125
-      rmc-aslot-rail: 0.125, 0.185
-      rmc-aslot-stock: -1, 0
-      rmc-aslot-underbarrel: 0.37, -0.3125
-  - type: ItemCamouflage
+      rmc-aslot-barrel: 0.84375, 0.0625
+      rmc-aslot-rail: -0.03125, 0.1875
+      rmc-aslot-stock: -0.875, 0.0325
+      rmc-aslot-underbarrel: 0.35, -0.4
+  - type: ItemCamouflage # ND
     camouflageVariations:
-      Jungle: _RMC14/Objects/Weapons/Guns/Rifles/m54ce2/jungle.rsi
-      Desert: _RMC14/Objects/Weapons/Guns/Rifles/m54ce2/desert.rsi
-      Snow: _RMC14/Objects/Weapons/Guns/Rifles/m54ce2/snow.rsi
-      Classic: _RMC14/Objects/Weapons/Guns/Rifles/m54ce2/classic.rsi
-      Urban: _RMC14/Objects/Weapons/Guns/Rifles/m54ce2/urban.rsi
+      Jungle: _ND/Objects/Weapons/Guns/Rifles/m41ae2/jungle.rsi
+      Desert: _ND/Objects/Weapons/Guns/Rifles/m41ae2/desert.rsi
+      Snow: _ND/Objects/Weapons/Guns/Rifles/m41ae2/snow.rsi
+      Classic: _ND/Objects/Weapons/Guns/Rifles/m41ae2/classic.rsi
+      Urban: _ND/Objects/Weapons/Guns/Rifles/m41ae2/urban.rsi
 
 - type: entity
   parent: CMMagazineRifleM54C
@@ -132,7 +126,7 @@
     proto: CMCartridgeRifle10x24mm
     capacity: 300
   - type: Sprite
-    sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/m54ce2/desert.rsi
+    sprite: _ND/Objects/Weapons/Guns/Ammunition/Magazines/m41ae2.rsi # ND
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -144,12 +138,12 @@
     zeroVisible: false
   - type: Appearance
   - type: ItemCamouflage
-    camouflageVariations:
-      Jungle: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/m54ce2/jungle.rsi
-      Desert: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/m54ce2/desert.rsi
-      Snow: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/m54ce2/snow.rsi
-      Classic: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/m54ce2/classic.rsi
-      Urban: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/m54ce2/urban.rsi
+#    camouflageVariations: # ND
+#      Jungle: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/m54ce2/jungle.rsi
+#      Desert: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/m54ce2/desert.rsi
+#      Snow: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/m54ce2/snow.rsi
+#      Classic: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/m54ce2/classic.rsi
+#      Urban: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/m54ce2/urban.rsi
   - type: RefillableByBulletBox
     bulletType: RMCBoxBulletsRifle
 
@@ -166,7 +160,7 @@
     proto: CMCartridgeRifle10x24mmHT
     capacity: 200
   - type: Sprite
-    sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/m54ce2/desert.rsi
+    sprite: _ND/Objects/Weapons/Guns/Ammunition/Magazines/m41ae2.rsi
     layers:
     - state: base
       map: [ "enum.GunVisualLayers.Base" ]
