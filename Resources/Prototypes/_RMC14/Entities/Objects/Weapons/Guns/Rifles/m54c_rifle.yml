@@ -5,14 +5,14 @@
   description: The standard issue rifle of the Marines. Commonly carried by most combat personnel. Uses 10x24mm caseless ammunition.
   components:
   - type: Sprite
-    sprite: _RMC14/Objects/Weapons/Guns/Rifles/m54c/desert.rsi
+    sprite: _ND/Objects/Weapons/Guns/Rifles/m41amk2/desert.rsi # ND
     layers:
     - state: base
       map: [ "enum.GunVisualLayers.Base" ]
     - state: mag-0
       map: [ "enum.GunVisualLayers.Mag" ]
   - type: Clothing
-    sprite: _RMC14/Objects/Weapons/Guns/Rifles/m54c/desert.rsi
+    sprite: _ND/Objects/Weapons/Guns/Rifles/m41amk2/desert.rsi # ND
   - type: ContainerContainer
     containers:
       gun_magazine: !type:ContainerSlot
@@ -112,19 +112,19 @@
           - RMCAttachmentVerticalGrip
           - RMCAttachmentUnderbarrelExtinguisher
           - RMCAttachmentMiniFlamethrower
-  - type: AttachableHolderVisuals
+  - type: AttachableHolderVisuals # ND
     offsets:
-      rmc-aslot-barrel: 0.8425, 0.001
-      rmc-aslot-rail: 0.1, 0.16
-      rmc-aslot-stock: -0.78, 0.0325
-      rmc-aslot-underbarrel: 0.349, -0.375
-  - type: ItemCamouflage
+      rmc-aslot-barrel: 0.8125, 0.03125
+      rmc-aslot-rail: 0.00, 0.1875
+      rmc-aslot-stock: -0.78125, 0.00
+      rmc-aslot-underbarrel: 0.375, -0.3125
+  - type: ItemCamouflage # ND
     camouflageVariations:
-      Jungle: _RMC14/Objects/Weapons/Guns/Rifles/m54c/jungle.rsi
-      Desert: _RMC14/Objects/Weapons/Guns/Rifles/m54c/desert.rsi
-      Snow: _RMC14/Objects/Weapons/Guns/Rifles/m54c/snow.rsi
-      Classic: _RMC14/Objects/Weapons/Guns/Rifles/m54c/classic.rsi
-      Urban: _RMC14/Objects/Weapons/Guns/Rifles/m54c/urban.rsi
+      Jungle: _ND/Objects/Weapons/Guns/Rifles/m41amk2/jungle.rsi
+      Desert: _ND/Objects/Weapons/Guns/Rifles/m41amk2/desert.rsi
+      Snow: _ND/Objects/Weapons/Guns/Rifles/m41amk2/snow.rsi
+      Classic: _ND/Objects/Weapons/Guns/Rifles/m41amk2/classic.rsi
+      Urban: _ND/Objects/Weapons/Guns/Rifles/m41amk2/urban.rsi
   - type: Tag
     tags:
     - RMCWeaponRifleM54CMK2
