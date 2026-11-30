@@ -1,7 +1,9 @@
 - files: ["m2c.png"]
   license: "CC-BY-4.0"
-  source: "lebe_kartoffeln"
+  copyright: "lebe_kartoffeln"
+  source: "https://github.com/ttmc14/nd14"
 
 - files: ["mountains.png"]
   license: "CC-BY-4.0"
-  source: "lebe_kartoffeln"
+  copyright: "lebe_kartoffeln"
+  source: "https://github.com/ttmc14/nd14"
