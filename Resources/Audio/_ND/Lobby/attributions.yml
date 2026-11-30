@@ -1,7 +1,7 @@
-- files: ["KIO-23.ogg"]
+- files: ["KIO_23.ogg"]
   license: "CC-BY-4.0"
-  copyright: "robertroser"
+  source: "robertroser"
 
-- files: ["VIA-33.ogg"]
+- files: ["VIA_33.ogg"]
   license: "CC-BY-4.0"
-  copyright: "robertroser"
+  source: "robertroser"
