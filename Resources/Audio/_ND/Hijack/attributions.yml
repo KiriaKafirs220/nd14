@@ -1,15 +1,19 @@
 - files: ["JI_230.ogg"]
   license: "CC-BY-4.0"
-  source: "robertroser"
+  copyright: "robertroser"
+  source: "https://github.com/ttmc14/nd14"
 
 - files: ["OST_6.ogg"]
   license: "CC-BY-4.0"
-  source: "robertroser"
+  copyright: "robertroser"
+  source: "https://github.com/ttmc14/nd14"
 
 - files: ["T_30S.ogg"]
   license: "CC-BY-4.0"
-  source: "robertroser"
+  copyright: "robertroser"
+  source: "https://github.com/ttmc14/nd14"
 
 - files: ["KL_80.ogg"]
   license: "CC-BY-4.0"
-  source: "robertroser"
+  copyright: "robertroser"
+  source: "https://github.com/ttmc14/nd14"
