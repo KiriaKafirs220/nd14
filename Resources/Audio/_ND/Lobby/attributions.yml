@@ -1,7 +1,9 @@
 - files: ["KIO_23.ogg"]
   license: "CC-BY-4.0"
-  source: "robertroser"
+  copyright: "robertroser"
+  source: "https://github.com/ttmc14/nd14"
 
 - files: ["VIA_33.ogg"]
   license: "CC-BY-4.0"
-  source: "robertroser"
+  copyright: "robertroser"
+  source: "https://github.com/ttmc14/nd14"
