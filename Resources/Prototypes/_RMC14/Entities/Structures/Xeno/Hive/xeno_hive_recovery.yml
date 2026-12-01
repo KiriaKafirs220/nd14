@@ -5,7 +5,7 @@
   description: A warm, soothing light source that pulsates with a faint hum.
   components:
   - type: Sprite
-    sprite: _RMC14/Structures/Xenos/hive_structures.rsi
+    sprite: _ND/Structures/Xenos/hive_structures.rsi # ND
     state: recovery
   - type: Destructible
     thresholds:
@@ -43,7 +43,7 @@
   - type: Sprite
     color: '#FFFFFFAA'
     layers:
-    - sprite: _RMC14/Structures/Xenos/hive_structures.rsi
+    - sprite: _ND/Structures/Xenos/hive_structures.rsi
       state: recovery
     - sprite: _RMC14/Interface/xeno_hud.rsi
       state: xeno_structure_node_indicator
