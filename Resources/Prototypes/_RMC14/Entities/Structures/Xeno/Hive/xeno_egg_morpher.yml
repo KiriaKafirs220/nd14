@@ -5,7 +5,7 @@
   description: A disgusting biomass generator that reeks of rotting flesh. Capable of producing parasites on its own.
   components:
   - type: Sprite
-    sprite: _RMC14/Structures/Xenos/hive_structures.rsi
+    sprite: _RMC14/Structures/Xenos/hive_structures_old.rsi # ND
     layers:
       - state: eggmorph
         map: ["enum.EggmorpherOverlayLayers.Base"]
@@ -63,9 +63,10 @@
       enum.XenoParasiteGhostUI.Key:
         type: XenoParasiteGhostBui
         requireInputValidation: false
-  - type: RMCAlternateSprite
-    normalSprite: _RMC14/Structures/Xenos/hive_structures.rsi
-    alternateSprite: _RMC14/Structures/Xenos/hive_structures_old.rsi
+# ND
+#  - type: RMCAlternateSprite
+#    normalSprite: _RMC14/Structures/Xenos/hive_structures.rsi
+#    alternateSprite: _RMC14/Structures/Xenos/hive_structures_old.rsi
   - type: XenoStructureMapTracked
   - type: TacticalMapTracked
   - type: TacticalMapIcon
@@ -81,7 +82,7 @@
   suffix: Construction
   components:
   - type: Sprite
-    sprite: _RMC14/Structures/Xenos/hive_structures.rsi
+    sprite: _RMC14/Structures/Xenos/hive_structures_old.rsi # ND
     layers:
     - state: eggmorph
       color: '#FFFFFFAA'
@@ -109,6 +110,7 @@
     id: HiveEggMorpherXeno
   - type: WarpPoint
     location: egg morpher
-  - type: RMCAlternateSprite
-    normalSprite: _RMC14/Structures/Xenos/hive_structures.rsi
-    alternateSprite: _RMC14/Structures/Xenos/hive_structures_old.rsi
+# ND
+#  - type: RMCAlternateSprite
+#    normalSprite: _RMC14/Structures/Xenos/hive_structures.rsi
+#    alternateSprite: _RMC14/Structures/Xenos/hive_structures_old.rsi
