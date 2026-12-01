@@ -697,6 +697,7 @@
     sprite: _RMC14/Objects/Clothing/Pouches/sling.rsi
   - type: RMCStorageEjectHand
     state: Last
+  - type: DetectorPropagation # ND
   - type: Storage
     maxItemSize: Normal
     whitelist:

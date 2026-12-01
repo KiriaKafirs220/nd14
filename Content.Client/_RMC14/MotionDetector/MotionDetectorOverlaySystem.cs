@@ -59,16 +59,20 @@ public sealed class MotionDetectorOverlaySystem : EntitySystem
         var time = _timing.CurTime;
 
         var ents = hands.EnumerateHeld(player).ToList();
-        if (inventory.TryGetContainerSlotEnumerator(player, out var inv))
+        if (inventory.TryGetContainerSlotEnumerator(player, out var slotIterator))
         {
-            while (inv.NextItem(out var item))
+            while (slotIterator.NextItem(out var carriedItem))
             {
-                ents.Add(item);
+                ents.Add(carriedItem);
 
-                if (_entity.HasComponent<PropagateDetectorsComponent>(item) &&
-                    _entity.TryGetComponent<StorageComponent>(item, out var itemStorage))
-                    foreach (var deepItem in itemStorage.StoredItems.Keys)
-                        ents.Add(deepItem);
+                if (_entity.HasComponent<DetectorPropagationComponent>(carriedItem) &&
+                    _entity.TryGetComponent<StorageComponent>(carriedItem, out var containerData))
+                {
+                    foreach (var nestedEntity in containerData.StoredItems.Keys)
+                    {
+                        ents.Add(nestedEntity);
+                    }
+                }
             }
         }
 
