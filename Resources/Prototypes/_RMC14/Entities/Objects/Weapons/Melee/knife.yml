@@ -292,13 +292,14 @@
     sprite: _RMC14/Objects/Weapons/Melee/machete.rsi
     state: icon
   - type: MeleeWeapon
+    range: 1.90 # ND
     damage:
       types:
-        Slash: 35
+        Slash: 45 # ND
   - type: DamageOtherOnHit
     damage:
       types:
-        Slash: 10
+        Slash: 35 # ND
   - type: UsableWhileDevoured
   - type: Item
     size: Large
