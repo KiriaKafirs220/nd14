@@ -584,7 +584,7 @@
       visible: false
   - type: Item
     sprite: _RMC14/Objects/Chemistry/reagent_jug.rsi
-    syze: Large # ND
+    size: Large # ND
   - type: SolutionContainerManager
     solutions:
       beaker:
