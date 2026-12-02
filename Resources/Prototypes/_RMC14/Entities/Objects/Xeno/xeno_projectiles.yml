@@ -26,6 +26,7 @@
     impactEffect: XenoProjectileImpactEffect
     damage: { }
   - type: XenoProjectile
+    deleteOnFriendlyXeno: false # ND
   - type: ProjectileMaxRange
     max: 7
   - type: RMCProjectileAccuracy
@@ -58,7 +59,7 @@
   - type: CMArmorPiercing
     amount: 10
   - type: XenoProjectile
-    deleteOnFriendlyXeno: true
+    deleteOnFriendlyXeno: false # ND
   - type: RMCProjectileAccuracy
     accuracy: 110
 
@@ -105,7 +106,7 @@
   - type: XenoSlowingSpitProjectile
     armorResistsKnockdown: true
   - type: XenoProjectile
-    deleteOnFriendlyXeno: true
+    deleteOnFriendlyXeno: false # ND
   - type: DrainOnHit
   - type: ProjectileMaxRange
     max: 5
@@ -124,9 +125,9 @@
   - type: XenoSlowingSpitProjectile
     armorResistsKnockdown: false
     slow: 0
-    paralyze: 4
+    paralyze: 3.25 # ND
   - type: XenoProjectile
-    deleteOnFriendlyXeno: true
+    deleteOnFriendlyXeno: false # ND
   - type: ProjectileMaxRange
     max: 4
   - type: RMCProjectileAccuracy
@@ -148,7 +149,7 @@
     paralyze: 1
     armorResistsKnockdown: false
   - type: XenoProjectile
-    deleteOnFriendlyXeno: true
+    deleteOnFriendlyXeno: false # ND
   - type: ProjectileMaxRange
     max: 4
 

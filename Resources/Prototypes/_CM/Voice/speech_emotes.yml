@@ -1,0 +1,14 @@
+- type: emote
+  id: Warcry
+  name: cm-emote-name-warcry
+  category: Vocal
+  icon: Interface/Actions/scream.png
+  whitelist:
+    components:
+    - Vocal
+  blacklist:
+    components:
+    - BorgChassis
+  chatMessages: ["cm-emote-warcry"]
+  chatTriggers:
+    - выкрикивает боевой клич
