@@ -9,17 +9,18 @@
   - type: Clothing
     sprite: _RMC14/Objects/Weapons/Melee/fireaxe.rsi
   - type: MeleeWeapon
+    range: 1.9 # ND
     damage:
       types:
-        Blunt: 15
-        Slash: 10
+        Blunt: 20 # ND
+        Slash: 15 # ND
     soundHit:
       collection: GenericHit
     wideAnimationRotation: 90
   - type: IncreaseDamageOnWield
     damage:
       types:
-        Slash: 10
-        Blunt: 10
+        Slash: 20 # ND
+        Blunt: 20 # ND
   - type: Prying
     speedModifier: 100000

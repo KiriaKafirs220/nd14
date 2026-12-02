@@ -49,6 +49,7 @@
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Back/Scabbards/machete_h5.rsi
     state: sheath
+  - type: RMCSlingPouch # ND
   - type: Clothing
     sprite: _RMC14/Objects/Clothing/Back/Scabbards/machete_h5.rsi
     quickEquip: false
@@ -179,6 +180,7 @@
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Back/Scabbards/machete_sg.rsi
     state: sheath
+  - type: RMCSlingPouch # ND
   - type: Clothing
     sprite: _RMC14/Objects/Clothing/Back/Scabbards/machete_sg.rsi
     quickEquip: false
@@ -226,6 +228,7 @@
         whitelist:
           tags:
           - RMCWeaponShotgun
+  - type: RMCMagneticItemReceiver # ND
   - type: ItemMapper
     mapLayers:
       sheath-shotgun:

@@ -272,6 +272,7 @@
     - RMCMacheteHolder
   - type: CMHolster
   - type: CMItemSlots
+  - type: RMCSlingPouch # ND
   - type: InteractedBlacklist
     blacklist:
       components:

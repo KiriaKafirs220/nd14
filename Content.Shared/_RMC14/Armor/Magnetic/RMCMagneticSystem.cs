@@ -29,7 +29,6 @@ public sealed class RMCMagneticSystem : EntitySystem
         SubscribeLocalEvent<RMCMagneticItemComponent, DropAttemptEvent>(OnMagneticItemDropAttempt);
 
         SubscribeLocalEvent<RMCMagneticArmorComponent, InventoryRelayedEvent<RMCMagnetizeItemEvent>>(OnMagnetizeItem);
-
         SubscribeLocalEvent<InventoryComponent, RMCMagnetizeItemEvent>(_inventory.RelayEvent);
 
         SubscribeLocalEvent<RMCSlingPouchComponent, EntInsertedIntoContainerMessage>(OnSlingStore);
@@ -72,6 +71,9 @@ public sealed class RMCMagneticSystem : EntitySystem
 
     private void OnMagnetizeItem(Entity<RMCMagneticArmorComponent> ent, ref InventoryRelayedEvent<RMCMagnetizeItemEvent> args)
     {
+        if (HasComp<RMCSlingPouchItemComponent>(args.Args.Item))
+            return;
+
         var everySlotEnumerator = _inventory.GetSlotEnumerator(args.Args.User);
         while (everySlotEnumerator.MoveNext(out var slot))
         {
@@ -112,7 +114,7 @@ public sealed class RMCMagneticSystem : EntitySystem
 
     private bool CanReturn(Entity<RMCMagneticItemComponent> ent, EntityUid user, out EntityUid magnetizer, out EntityUid? receivingItem, out string receivingContainer)
     {
-        var ev = new RMCMagnetizeItemEvent(user, ent.Owner, ent.Comp.MagnetizeToSlots, SlotFlags.OUTERCLOTHING | SlotFlags.POCKET);
+        var ev = new RMCMagnetizeItemEvent(user, ent.Owner, ent.Comp.MagnetizeToSlots, ~SlotFlags.NONE);
         RaiseLocalEvent(user, ref ev);
 
         magnetizer = ev.Magnetizer ?? default;
@@ -148,9 +150,19 @@ public sealed class RMCMagneticSystem : EntitySystem
         if (pouch.Comp.Item != item)
             return;
 
+        TryComp<ItemSlotsComponent>(pouch, out var itemSlots);
+
         foreach (var slotContainer in _container.GetAllContainers(pouch))
         {
-            if (!_container.CanInsert(item, slotContainer))
+            bool canInsert = _container.CanInsert(item, slotContainer);
+
+            if (!canInsert && itemSlots != null && _slots.TryGetSlot(pouch, slotContainer.ID, out var slot, itemSlots))
+            {
+                if (_slots.CanInsert(pouch, item, null, slot, false))
+                    canInsert = true;
+            }
+
+            if (!canInsert)
                 continue;
 
             args.Args.Magnetizer = pouch;
@@ -162,7 +174,6 @@ public sealed class RMCMagneticSystem : EntitySystem
 
     public void OnSlingStore(Entity<RMCSlingPouchComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
-        // Skip if same item
         if (ent.Comp.Item == args.Entity)
             return;
 
@@ -172,7 +183,6 @@ public sealed class RMCMagneticSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        // Unlink
         if (ent.Comp.Item is { } oldItem)
         {
             RemComp<RMCMagneticItemComponent>(oldItem);
@@ -186,11 +196,11 @@ public sealed class RMCMagneticSystem : EntitySystem
             Dirty(oldSling.Pouch, oldSlingComp);
         }
 
-        // Link
         AddComp(args.Entity, new RMCMagneticItemComponent
         {
             MagnetizeToSlots = SlotFlags.NONE,
         }, true);
+        
         AddComp(args.Entity, new RMCSlingPouchItemComponent
         {
             Pouch = ent.Owner,
@@ -273,7 +283,7 @@ public sealed class RMCMagneticSystem : EntitySystem
                 if (comp.ReceivingItem is { } insertInto)
                 {
                     if (_container.TryGetContainer(insertInto, comp.ReceivingContainer, out var container) &&
-                        _container.Insert(uid, container, force: true))
+                        _container.Insert(uid, container, force: false))
                     {
                         var popup = Loc.GetString("rmc-magnetize-return",
                             ("item", uid),
@@ -289,7 +299,7 @@ public sealed class RMCMagneticSystem : EntitySystem
                     var slots = _inventory.GetSlotEnumerator(user, SlotFlags.SUITSTORAGE);
                     while (slots.MoveNext(out var slot))
                     {
-                        if (_inventory.TryEquip(user, uid, slot.ID, force: true))
+                        if (_inventory.TryEquip(user, uid, slot.ID, force: false))
                         {
                             var popup = Loc.GetString("rmc-magnetize-return",
                                 ("item", uid),
