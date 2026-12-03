@@ -16,17 +16,14 @@ chatsan-replacement-5 = привет
 chatsan-word-6 = гг
 chatsan-replacement-6 = хорошо постарались
 
-chatsan-word-7 = имхо
-chatsan-replacement-7 = по моему мнению
+chatsan-word-7 = лол
+chatsan-replacement-7 = смешно
 
-chatsan-word-8 = лол
-chatsan-replacement-8 = смешно
+chatsan-word-8 = имхо
+chatsan-replacement-8 = возможно
 
-chatsan-word-9 = имхо
-chatsan-replacement-9 = возможно
+chatsan-word-9 = плиз
+chatsan-replacement-9 = пожалуйста
 
 chatsan-word-10 = плиз
 chatsan-replacement-10 = пожалуйста
-
-chatsan-word-11 = плиз
-chatsan-replacement-11 = пожалуйста
