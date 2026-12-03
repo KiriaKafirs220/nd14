@@ -15,8 +15,8 @@
   - type: RMCArmorSpeedTier
     speedTier: medium
   - type: ClothingSpeedModifier
-    walkModifier: 0.666
-    sprintModifier: 0.666
+    walkModifier: 0.71 # ND
+    sprintModifier: 0.71 # ND
   - type: ExplosionResistance
     damageCoefficient: 0
     worn: false
@@ -473,8 +473,8 @@
   - type: RMCArmorSpeedTier
     speedTier: light
   - type: ClothingSpeedModifier
-    walkModifier: .725
-    sprintModifier: .725
+    walkModifier: 0.78 # ND
+    sprintModifier: 0.78 # ND
   - type: Storage
     grid:
     - 0,0,3,1 # 2 slots

@@ -299,7 +299,7 @@ public sealed class RMCMagneticSystem : EntitySystem
                     var slots = _inventory.GetSlotEnumerator(user, SlotFlags.SUITSTORAGE);
                     while (slots.MoveNext(out var slot))
                     {
-                        if (_inventory.TryEquip(user, uid, slot.ID, force: false))
+                        if (_inventory.TryEquip(user, uid, slot.ID, force: true))
                         {
                             var popup = Loc.GetString("rmc-magnetize-return",
                                 ("item", uid),

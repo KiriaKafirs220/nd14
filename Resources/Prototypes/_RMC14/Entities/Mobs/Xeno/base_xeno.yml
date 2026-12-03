@@ -235,6 +235,8 @@
   - type: NightVision
     alert: XenoNightVision
     overlay: true
+  - type: ShowHealthBars # ND
+    showThroughWalls: true
   - type: ParalyzeOnPullAttemptImmune
   - type: InfectOnPullAttemptImmune
   - type: GhostTakeoverAvailable

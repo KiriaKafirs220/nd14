@@ -35,6 +35,9 @@ public sealed class ShowHealthBarsSystem : EquipmentHudSystem<ShowHealthBarsComp
     {
         base.UpdateInternal(component);
 
+        _overlay.DamageContainers.Clear();
+        var showThroughWalls = false;
+
         foreach (var comp in component.Components)
         {
             foreach (var damageContainerId in comp.DamageContainers)
@@ -43,6 +46,15 @@ public sealed class ShowHealthBarsSystem : EquipmentHudSystem<ShowHealthBarsComp
             }
 
             _overlay.StatusIcon = comp.HealthStatusIcon;
+            showThroughWalls |= comp.ShowThroughWalls;
+        }
+
+        if (_overlay.ShowThroughWalls != showThroughWalls)
+        {
+            if (_overlayMan.HasOverlay<EntityHealthBarOverlay>())
+                _overlayMan.RemoveOverlay(_overlay);
+
+            _overlay.ShowThroughWalls = showThroughWalls;
         }
 
         if (!_overlayMan.HasOverlay<EntityHealthBarOverlay>())

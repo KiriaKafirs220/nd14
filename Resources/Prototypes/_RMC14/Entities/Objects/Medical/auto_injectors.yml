@@ -73,19 +73,25 @@
   - type: Item
     sprite: null
   - type: Hypospray
-    transferAmount: 58 # TODO RMC14 77
+    transferAmount: 61 # ND
     injectSound: /Audio/_RMC14/Medical/air_release.ogg
-  - type: SolutionContainerManager
+  - type: SolutionContainerManager # ND
     solutions:
       pen:
-        maxVol: 58 # TODO RMC14 77
+        maxVol: 61
         reagents:
         - ReagentId: CMBicaridine
-          Quantity: 29
+          Quantity: 12
         - ReagentId: CMKelotane
-          Quantity: 29
-#        - ReagentId: CMOxycodone # TODO RMC14 oxycodone
-#          Quantity: 19
+          Quantity: 12
+        - ReagentId: CMDermaline
+          Quantity: 12
+        - ReagentId: CMMeralyne
+          Quantity: 12
+        - ReagentId: CMTricordrazine
+          Quantity: 12
+        - ReagentId: CMDexalinPlus
+          Quantity: 1             
   - type: SolutionContainerVisuals
     maxFillLevels: 1
   - type: MedicallyUnskilledDoAfter
