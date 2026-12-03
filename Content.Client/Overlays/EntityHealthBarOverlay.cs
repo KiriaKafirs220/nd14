@@ -2,12 +2,13 @@ using System.Numerics;
 using Content.Client.StatusIcon;
 using Content.Client.UserInterface.Systems;
 using Content.Shared._RMC14.CrashLand;
+using Content.Shared._RMC14.Marines;
+using Content.Shared._RMC14.Stealth;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.ParaDrop;
 using Content.Shared.StatusIcon;
 using Content.Shared.StatusIcon.Components;
 using Robust.Client.GameObjects;
@@ -25,7 +26,6 @@ public sealed class EntityHealthBarOverlay : Overlay
 {
     private readonly IEntityManager _entManager;
     private readonly IPrototypeManager _prototype;
-
     private readonly SharedTransformSystem _transform;
     private readonly MobStateSystem _mobStateSystem;
     private readonly MobThresholdSystem _mobThresholdSystem;
@@ -34,12 +34,13 @@ public sealed class EntityHealthBarOverlay : Overlay
     private readonly ProgressColorSystem _progressColor;
 
     private readonly EntityQuery<CrashLandingComponent> _crashLandingQuery;
-    private readonly EntityQuery<ParaDroppingComponent> _paraDroppingQuery;
+    private readonly EntityQuery<MarineComponent> _marineQuery;
+    private readonly EntityQuery<EntityActiveInvisibleComponent> _activeInvisibleQuery;
 
-
-    public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
+    public override OverlaySpace Space => ShowThroughWalls ? OverlaySpace.WorldSpace : OverlaySpace.WorldSpaceBelowFOV;
     public HashSet<string> DamageContainers = new();
     public ProtoId<HealthIconPrototype>? StatusIcon;
+    public bool ShowThroughWalls;
 
     public EntityHealthBarOverlay(IEntityManager entManager, IPrototypeManager prototype)
     {
@@ -52,7 +53,9 @@ public sealed class EntityHealthBarOverlay : Overlay
         _spriteSystem = _entManager.System<SpriteSystem>();
         _progressColor = _entManager.System<ProgressColorSystem>();
         _crashLandingQuery = _entManager.GetEntityQuery<CrashLandingComponent>();
-        _paraDroppingQuery = _entManager.GetEntityQuery<ParaDroppingComponent>();
+        _marineQuery = _entManager.GetEntityQuery<MarineComponent>();
+        _activeInvisibleQuery = _entManager.GetEntityQuery<EntityActiveInvisibleComponent>();
+        ZIndex = 1;
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -65,14 +68,16 @@ public sealed class EntityHealthBarOverlay : Overlay
         var scaleMatrix = Matrix3Helpers.CreateScale(new Vector2(scale, scale));
         var rotationMatrix = Matrix3Helpers.CreateRotation(-rotation);
         _prototype.TryIndex(StatusIcon, out var statusIcon);
-
         var query = _entManager.AllEntityQueryEnumerator<MobThresholdsComponent, MobStateComponent, DamageableComponent, SpriteComponent>();
         while (query.MoveNext(out var uid,
-            out var mobThresholdsComponent,
-            out var mobStateComponent,
-            out var damageableComponent,
-            out var spriteComponent))
+                   out var mobThresholdsComponent,
+                   out var mobStateComponent,
+                   out var damageableComponent,
+                   out var spriteComponent))
         {
+            if (!_marineQuery.HasComp(uid) || _activeInvisibleQuery.HasComp(uid))
+                continue;
+
             if (statusIcon != null && !_statusIconSystem.IsVisible((uid, _entManager.GetComponent<MetaDataComponent>(uid)), statusIcon))
                 continue;
 
@@ -100,7 +105,6 @@ public sealed class EntityHealthBarOverlay : Overlay
 
             var scaledWorld = Matrix3x2.Multiply(scaleMatrix, worldMatrix);
             var matty = Matrix3x2.Multiply(rotationMatrix, scaledWorld);
-
             handle.SetTransform(matty);
 
             var yOffset = bounds.Height * EyeManager.PixelsPerMeter / 2 - 3f;
@@ -110,28 +114,25 @@ public sealed class EntityHealthBarOverlay : Overlay
             var color = GetProgressColor(deathProgress.ratio, deathProgress.inCrit);
 
             //RMC14
-            if (_crashLandingQuery.HasComp(uid) || _paraDroppingQuery.HasComp(uid))
+            if (_crashLandingQuery.HasComp(uid))
             {
                 yOffset = 0.4f + spriteComponent.Offset.Y;
                 widthOfMob = spriteComponent.Offset.X;
 
-                position = new Vector2( widthOfMob, yOffset);
+                position = new Vector2(widthOfMob, yOffset);
             }
 
             // Hardcoded width of the progress bar because it doesn't match the texture.
             const float startX = 8f;
             var endX = widthOfMob - 8f;
-
             var xProgress = (endX - startX) * deathProgress.ratio + startX;
 
             var boxBackground = new Box2(new Vector2(startX, 0f) / EyeManager.PixelsPerMeter, new Vector2(endX, 3f) / EyeManager.PixelsPerMeter);
             boxBackground = boxBackground.Translated(position);
             handle.DrawRect(boxBackground, Black.WithAlpha(192));
-
             var boxMain = new Box2(new Vector2(startX, 0f) / EyeManager.PixelsPerMeter, new Vector2(xProgress, 3f) / EyeManager.PixelsPerMeter);
             boxMain = boxMain.Translated(position);
             handle.DrawRect(boxMain, color);
-
             var pixelDarken = new Box2(new Vector2(startX, 2f) / EyeManager.PixelsPerMeter, new Vector2(xProgress, 3f) / EyeManager.PixelsPerMeter);
             pixelDarken = pixelDarken.Translated(position);
             handle.DrawRect(pixelDarken, Black.WithAlpha(128));
@@ -167,7 +168,6 @@ public sealed class EntityHealthBarOverlay : Overlay
             }
 
             var ratio = 1 - ((dmg.TotalDamage - critThreshold) / (deadThreshold - critThreshold)).Value.Float();
-
             return (ratio, true);
         }
 
