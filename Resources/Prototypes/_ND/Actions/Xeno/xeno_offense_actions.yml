@@ -1,0 +1,53 @@
+- type: entity
+  id: ActionXenoChargedSpitQueen
+  parent: ActionXenoBase
+  name: Acidic spit (25)
+  description: Launches a projectile that will deal damage to the first enemy that it hits.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon:
+      sprite: _RMC14/Actions/xeno_actions.rsi
+      state: shift_spit_xeno_acid
+    useDelay: 2.5
+  - type: TargetAction
+    repeat: true
+    range: 15
+    checkCanAccess: false
+  - type: EntityTargetAction
+    targetCheckCanInteract: false
+  - type: WorldTargetAction
+    event: !type:XenoSpitActionEvent
+  - type: ActionBlockIfResting
+  - type: ActionSharedCooldown
+    id: ActionXenoChargedSpitQueen
+    ids:
+    - MCActionXenoFling
+    cooldown: 2.5
+
+- type: entity
+  id: ActionXenoNeuroSpitQueen
+  parent: ActionXenoBase
+  name: Neurotoxic spit (10)
+  description: Launches a projectile that will deal damage to the first enemy that it hits.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon:
+      sprite: _RMC14/Actions/xeno_actions.rsi
+      state: shift_spit_neurotoxin
+    useDelay: 0.5
+  - type: TargetAction
+    repeat: true
+    range: 15
+    checkCanAccess: false
+  - type: EntityTargetAction
+    targetCheckCanInteract: false
+  - type: WorldTargetAction
+    event: !type:XenoSlowingSpitActionEvent
+  - type: ActionBlockIfResting
+  - type: ActionSharedCooldown
+    id: MCActionXenoFling
+    ids:
+    - ActionXenoChargedSpitQueen
+    cooldown: 1.0

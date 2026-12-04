@@ -42,6 +42,12 @@ namespace Content.Shared.Movement.Components
         public float BaseSprintSpeed = DefaultBaseSprintSpeed;
 
         /// <summary>
+        /// Allows walk speed to exceed sprint speed.
+        /// </summary>
+        [DataField, AutoNetworkedField]
+        public bool AllowWalkSpeedAboveSprint; // ND14
+
+        /// <summary>
         /// The acceleration applied to mobs when moving. If this is ever less than Friction the mob will be slower.
         /// </summary>
         [AutoNetworkedField, DataField]

@@ -77,12 +77,13 @@
     tailDamage:
       groups:
         Brute: 30
+# ND edit
   - type: Tackle
     min: 4
     max: 4
-    chance: 0.5
-    stunMin: 4
-    stunMax: 4
+    stunMin: 3
+    stunMax: 3
+# ND end edit
   - type: RMCXenoDamageVisuals
     prefix: sentinel
   - type: TacticalMapIcon

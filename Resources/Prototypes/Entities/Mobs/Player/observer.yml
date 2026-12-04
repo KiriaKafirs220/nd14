@@ -107,6 +107,11 @@
   - type: Tag
     tags:
     - AllowGhostShownByEvent
+  - type: MovementSpeedModifier # ND
+    baseSprintSpeed: 12
+    baseWalkSpeed: 22
+    allowWalkSpeedAboveSprint: true
+  
 
 - type: entity
   parent: BaseMentalAction

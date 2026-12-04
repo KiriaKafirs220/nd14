@@ -65,9 +65,13 @@
     tailDamage:
       groups:
         Brute: 66
+# ND edit
   - type: Tackle
-    stunMin: 6
-    stunMax: 10
+    min: 3
+    max: 3
+    stunMin: 4
+    stunMax: 4
+# ND end edit
   - type: Fixtures
     fixtures:
       fix1:

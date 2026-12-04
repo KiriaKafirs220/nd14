@@ -45,11 +45,13 @@
     tailDamage:
       groups:
         Brute: 30
+# ND edit
   - type: Tackle
-    max: 4
-    chance: 0.45
-    stunMin: 4
-    stunMax: 5
+    min: 3
+    max: 3
+    stunMin: 3
+    stunMax: 3
+# ND end edit
   - type: TunnelRenamer
   - type: MovementSpeedModifier
     baseWalkSpeed: 1.66
@@ -281,11 +283,13 @@
   - type: XenoPheromones
     pheromonesMultiplier: 3.5
     pheroSuffix: designer
+# ND edit
   - type: Tackle
-    max: 4
-    chance: 0.45
-    stunMin: 5
-    stunMax: 6
+    min: 3
+    max: 3
+    stunMin: 3
+    stunMax: 3
+# ND end edit
   - type: MovementSpeedModifier
     baseWalkSpeed: 2.15
     baseSprintSpeed: 3.9

@@ -80,12 +80,13 @@
     damage:
       groups:
         Brute: 25
+# ND edit
   - type: Tackle
-    min: 2
-    max: 6
-    chance: 0.45
-    stunMin: 4
-    stunMax: 5
+    min: 4
+    max: 4
+    stunMin: 3
+    stunMax: 3
+# ND end edit
   - type: MovementSpeedModifier
     baseWalkSpeed: 2
     baseSprintSpeed: 3.5

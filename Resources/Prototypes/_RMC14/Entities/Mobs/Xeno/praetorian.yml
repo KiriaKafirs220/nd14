@@ -61,8 +61,13 @@
     tailDamage:
       groups:
         Brute: 48
+# ND edit
   - type: Tackle
-    chance: 0.45
+    min: 4
+    max: 4
+    stunMin: 3
+    stunMax: 3
+# ND end edit
   - type: Fixtures
     fixtures:
       fix1:
