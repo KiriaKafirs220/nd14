@@ -22,7 +22,7 @@
   - type: ActionSharedCooldown
     id: ActionXenoChargedSpitQueen
     ids:
-    - MCActionXenoFling
+    - ActionXenoNeuroSpitQueen
     cooldown: 2.5
 
 - type: entity
@@ -47,7 +47,7 @@
     event: !type:XenoSlowingSpitActionEvent
   - type: ActionBlockIfResting
   - type: ActionSharedCooldown
-    id: MCActionXenoFling
+    id: ActionXenoNeuroSpitQueen
     ids:
     - ActionXenoChargedSpitQueen
     cooldown: 1.0
