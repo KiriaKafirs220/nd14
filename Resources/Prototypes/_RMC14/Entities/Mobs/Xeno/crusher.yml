@@ -70,8 +70,13 @@
         Brute: 48
   - type: XenoMeleeSlow
     slowTime: 3.5
+# ND edit
   - type: Tackle
-    chance: 0.25
+    min: 5
+    max: 5
+    stunMin: 3
+    stunMax: 3
+# ND end edit
   - type: MovementSpeedModifier
     baseWalkSpeed: 1.66
     baseSprintSpeed: 3

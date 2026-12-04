@@ -75,8 +75,13 @@
       params:
         variation: 0.15
     hitAnimationId: RMCEffectSlam
+# ND edit
   - type: Tackle
+    min: 4
     max: 4
+    stunMin: 3
+    stunMax: 3
+# ND end edit
   - type: Fixtures
     fixtures:
       fix1:

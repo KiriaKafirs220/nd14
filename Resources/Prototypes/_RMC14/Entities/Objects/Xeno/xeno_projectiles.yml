@@ -124,12 +124,14 @@
       shader: unshaded
   - type: XenoSlowingSpitProjectile
     armorResistsKnockdown: false
-    slow: 0
-    paralyze: 3.25 # ND
+# ND edit
+    slow: 1.5
+    paralyze: 1.0
   - type: XenoProjectile
-    deleteOnFriendlyXeno: false # ND
+    deleteOnFriendlyXeno: false
   - type: ProjectileMaxRange
-    max: 4
+    max: 5
+# ND end edit
   - type: RMCProjectileAccuracy
     accuracy: 125
 

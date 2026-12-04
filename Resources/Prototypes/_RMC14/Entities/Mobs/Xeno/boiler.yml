@@ -100,10 +100,13 @@
     damage:
       groups:
         Brute: 22.5
+# ND edit
   - type: Tackle
-    chance: 0.25
+    min: 4
+    max: 4
     stunMin: 3
-    stunMax: 4
+    stunMax: 3
+# ND end edit
   - type: AcidBloodSplash
     isActivateSplashOnGib: false
   - type: RMCGibOnDeath

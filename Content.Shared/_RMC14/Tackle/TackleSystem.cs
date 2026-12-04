@@ -43,6 +43,11 @@ public sealed class TackleSystem : EntitySystem
 
     private readonly List<EntityUid> _trackersToRemove = new();
 
+    // Entities in this set are being paralyzed by an effect whose temporary knockdown
+    // must not clear their accumulated tackle progress. The DownedEvent is raised
+    // synchronously from TryParalyze/TryKnockdown.
+    private readonly HashSet<EntityUid> _preserveTackleStacksOnDowned = [];
+
     public override void Initialize()
     {
         SubscribeLocalEvent<TackleableComponent, CMDisarmEvent>(OnDisarmed, before: [typeof(SharedHandsSystem), typeof(SharedStaminaSystem)]);
@@ -54,6 +59,24 @@ public sealed class TackleSystem : EntitySystem
 
         SubscribeLocalEvent<TackledRecentlyComponent, ComponentRemove>(OnRemove);
         SubscribeLocalEvent<TackledRecentlyComponent, EntityTerminatingEvent>(OnRemove);
+    }
+
+    /// <summary>
+    /// Applies a paralyze without clearing the target's accumulated tackle progress
+    /// when the paralyze causes a temporary knockdown.
+    /// </summary>
+    public bool TryParalyzePreservingTackleStacks(EntityUid target, TimeSpan time, bool refresh)
+    {
+        var added = _preserveTackleStacksOnDowned.Add(target);
+        try
+        {
+            return _stun.TryParalyze(target, time, refresh);
+        }
+        finally
+        {
+            if (added)
+                _preserveTackleStacksOnDowned.Remove(target);
+        }
     }
 
     private void OnDisarmed(Entity<TackleableComponent> target, ref CMDisarmEvent args)
@@ -326,6 +349,9 @@ public sealed class TackleSystem : EntitySystem
 
     private void OnDowned(Entity<TackledRecentlyByComponent> ent, ref DownedEvent args)
     {
+        if (_preserveTackleStacksOnDowned.Contains(ent.Owner))
+            return;
+
         if (HasComp<VictimInfectedComponent>(ent))
             return;
 

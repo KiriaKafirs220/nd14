@@ -55,11 +55,13 @@
     tailDamage:
       groups:
         Brute: 42
+# ND edit
   - type: Tackle
-    max: 4
-    chance: 0.5
-    stunMin: 4
-    stunMax: 5
+    min: 3
+    max: 3
+    stunMin: 3
+    stunMax: 3
+# ND end edit
   - type: TunnelRenamer
   - type: MovementSpeedModifier
     baseWalkSpeed: 2

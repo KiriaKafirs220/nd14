@@ -52,10 +52,13 @@
     plasma: 1000
     maxPlasma: 1000
     plasmaRegenOnWeeds: 4.5
+# ND edit
   - type: Tackle
-    max: 4
+    min: 3
+    max: 3
     stunMin: 3
-    stunMax: 4
+    stunMax: 3
+# ND end edit
   - type: WhitelistPickup
     whitelist:
       components:
@@ -281,11 +284,13 @@
     canPlant:
     - XenoFruitLesser
     maxFruitAllowed: 3
+# ND edit
   - type: Tackle
-    max: 4
+    min: 3
+    max: 3
     stunMin: 3
-    stunMax: 4
-    chance: 0.30
+    stunMax: 3
+# ND end edit
   - type: XenoEnergy
     alert: XenoEnergyHealer
     max: 7500

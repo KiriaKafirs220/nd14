@@ -322,8 +322,10 @@
   - type: TacticalMapUser
     actionId: RMCActionOpenTacticalMapXeno
     xenos: true
-  - type: TacticalMapLiveUpdateOnOvi
-    enabled: true
+    liveUpdate: true # ND
+# ND
+#  - type: TacticalMapLiveUpdateOnOvi
+#    enabled: true
   - type: MotionDetectorTracked
   - type: TacticalMapIcon
     icon:

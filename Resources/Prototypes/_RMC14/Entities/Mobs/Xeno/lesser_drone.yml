@@ -74,9 +74,13 @@
     tailDamage:
       groups:
         Brute: 24
+# ND edit
   - type: Tackle
     min: 4
-    max: 5
+    max: 4
+    stunMin: 3
+    stunMax: 3
+# ND end edit
   - type: AcidBloodSplash
     damage:
       types:

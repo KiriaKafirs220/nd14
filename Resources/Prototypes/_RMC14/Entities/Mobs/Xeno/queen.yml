@@ -131,10 +131,13 @@
       groups:
         Brute: 54
   - type: XenoOvipositorCapable
+# ND edit
   - type: Tackle
-    chance: 0.55
-    stunMin: 5
-    stunMax: 6
+    min: 3
+    max: 3
+    stunMin: 3.5
+    stunMax: 3.5
+# ND end edit
   - type: TunnelRenamer
   - type: Fixtures
     fixtures:
@@ -214,11 +217,13 @@
     deadThreshold: 1100
     addComponents:
     - type: XenoScreech
-    - type: XenoToggleSpit
+# ND edit
+#    - type: XenoToggleSpit
     addActions:
     - ActionXenoScreech
-    - ActionXenoSpitQueen
-    - ActionXenoToggleSpitType
+    - ActionXenoChargedSpitQueen
+    - ActionXenoNeuroSpitQueen
+# ND end edit
   - type: RMCSize
     size: Immobile
   - type: RMCXenoDamageVisuals
@@ -251,9 +256,16 @@
   - type: XenoHeal
   - type: StunOnExplosionReceived
     weak: false
+# ND edit
   - type: XenoSpit
-    projectileId: XenoQueenNeuroSpitProjectile
+    projectileId: XenoChargedSpitProjectile
     plasmaCost: 50
+    speed: 30
+  - type: XenoSlowingSpit
+    projectileId: XenoQueenNeuroSpitProjectile
+    plasmaCost: 10
+    speed: 30
+# ND end edit
   - type: CommendationGiver
   - type: XenoInhands
     prefix: queen
@@ -374,6 +386,12 @@
   - type: Eye
     drawFov: false
   - type: QueenEye
+    maxWeedDistance: 6 # ND
+    softWeedDistance: 6 # ND
+  - type: MovementSpeedModifier # ND
+    baseSprintSpeed: 10
+    baseWalkSpeed: 20
+    allowWalkSpeedAboveSprint: true
   - type: MotionDetectorTracked
     isQueenEye: true
   - type: Visibility
