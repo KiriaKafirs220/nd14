@@ -99,7 +99,8 @@
     - HiveClusterXenoConstructionNode
     - HiveRecoveryNodeXenoConstructionNode
     - HivePlasmaTreeXenoConstructionNode
-  - type: XenoDevour
+# ND
+#  - type: XenoDevour
   - type: XenoPheromones
     pheromonesMultiplier: 4
     pheroSuffix: queen

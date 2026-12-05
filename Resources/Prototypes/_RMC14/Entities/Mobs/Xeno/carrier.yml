@@ -46,7 +46,8 @@
     plasmaRegenOnWeeds: 3.5
   - type: CMArmor
     explosionArmor: 20
-  - type: XenoDevour
+# ND
+#  - type: XenoDevour
   - type: MeleeWeapon
     damage:
       groups:

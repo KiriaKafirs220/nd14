@@ -52,7 +52,8 @@
     xenoArmor: 35
     explosionArmor: 70
   - type: XenoCrest
-  - type: XenoDevour
+# ND
+#  - type: XenoDevour
   - type: XenoHeadbutt
     damage:
       types:

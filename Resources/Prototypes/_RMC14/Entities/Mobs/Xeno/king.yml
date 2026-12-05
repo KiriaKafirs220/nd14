@@ -43,7 +43,8 @@
     unlockAt: 0
     hudOffset: -0.1,0
   - type: XenoHeavy
-  - type: XenoDevour
+# ND
+#  - type: XenoDevour
   - type: XenoPheromones
     pheromonesMultiplier: 6
     pheroSuffix: king

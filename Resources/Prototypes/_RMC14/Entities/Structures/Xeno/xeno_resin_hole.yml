@@ -57,7 +57,7 @@
       enum.XenoResinHoleVisuals.Contained:
         enum.XenoResinHoleLayers.Base:
           Empty: {state: trap}
-          Parasite: {state: trapparasite}
+          Parasite: {state: trapparasite_old}
           NeuroticGas: {state: trapgasn}
           AcidGas: {state: trapgas}
           Acid1: {state: trapacid1}

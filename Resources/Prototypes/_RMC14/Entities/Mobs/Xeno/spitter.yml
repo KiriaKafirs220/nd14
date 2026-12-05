@@ -50,7 +50,8 @@
     devolvesTo:
     - CMXenoSentinel
   - type: XenoAcid
-  - type: XenoDevour
+# ND
+#  - type: XenoDevour
   - type: XenoPlasma
     plasma: 600
     maxPlasma: 600

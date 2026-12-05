@@ -45,7 +45,8 @@
   - type: XenoDevolve
     devolvesTo:
     - CMXenoDefender
-  - type: XenoDevour
+# ND
+#  - type: XenoDevour
   - type: XenoPunch
     damage:
       types:

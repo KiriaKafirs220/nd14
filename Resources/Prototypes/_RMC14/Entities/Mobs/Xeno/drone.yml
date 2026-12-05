@@ -45,7 +45,8 @@
     devolvesTo:
     - CMXenoLarva
     canBeDevolvedByOther: false
-  - type: XenoDevour
+# ND
+#  - type: XenoDevour
   - type: XenoPheromones
     pheromonesMultiplier: 2
   - type: XenoPlasma

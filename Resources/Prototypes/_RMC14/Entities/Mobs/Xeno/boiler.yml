@@ -75,7 +75,8 @@
   - type: CMArmor
     xenoArmor: 20
     explosionArmor: 20
-  - type: XenoDevour
+# ND
+#  - type: XenoDevour
   - type: XenoZoom
     zoom: 1, 1
     offsetLength: 3
