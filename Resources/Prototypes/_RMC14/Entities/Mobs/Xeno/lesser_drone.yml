@@ -59,7 +59,8 @@
     - WallXenoResin
     - WallXenoMembrane
     - DoorXenoResin
-  - type: XenoDevour
+# ND
+#  - type: XenoDevour
   - type: XenoPheromones
     pheroSuffix: weak
   - type: XenoPlasma

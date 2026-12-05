@@ -64,7 +64,8 @@
     devolvesTo:
     - CMXenoLarva
     canBeDevolvedByOther: false
-  - type: XenoDevour
+# ND
+#  - type: XenoDevour
   - type: XenoHide
   - type: XenoPlasma
     plasma: 0

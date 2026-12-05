@@ -45,7 +45,8 @@
     - CMXenoWarrior
     - CMXenoSpitter
   - type: XenoAcid
-  - type: XenoDevour
+# ND
+#  - type: XenoDevour
   - type: XenoPlasma
     plasma: 800
     maxPlasma: 800

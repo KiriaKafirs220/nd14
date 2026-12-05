@@ -88,7 +88,8 @@
     unlockAt: 0
    #muteOnSpawn: true
   - type: XenoLight
-  - type: XenoDevour
+# ND
+#  - type: XenoDevour
   - type: XenoPlasma
     plasma: 150
     maxPlasma: 150

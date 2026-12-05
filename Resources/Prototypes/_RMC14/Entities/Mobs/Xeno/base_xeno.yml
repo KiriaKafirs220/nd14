@@ -46,6 +46,10 @@
     simple: true
     deadText: rmc-medical-examine-dead-xeno
   - type: RMCBlockMedicalExamine
+# ND edit
+  - type: XenoDevour
+    regurgitationStun: 5
+# ND end edit
   - type: MobState
     allowedStates:
     - Alive

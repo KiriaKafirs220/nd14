@@ -47,7 +47,8 @@
   - type: XenoDevolve
     devolvesTo:
     - CMXenoRunner
-  - type: XenoDevour
+# ND
+#  - type: XenoDevour
   - type: XenoPlasma
     plasma: 400
     maxPlasma: 400

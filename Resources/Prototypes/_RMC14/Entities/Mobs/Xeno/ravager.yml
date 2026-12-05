@@ -58,7 +58,8 @@
   - type: XenoDevolve
     devolvesTo:
     - CMXenoLurker
-  - type: XenoDevour
+# ND
+#  - type: XenoDevour
   - type: XenoPlasma
     plasma: 300
     maxPlasma: 300
