@@ -1,7 +1,12 @@
-<Document>
-  # Раздел правил перенесён
+﻿<Document>
+  ## Roleplay Rules and Standards
 
-  Этот раздел больше не содержит отдельных правил. Все действующие правила сервера собраны на одной странице.
+  - [textlink="1. General Roleplay Standards." link="RMCGeneralRoleplayStandards"]
+  - [textlink="2. Character Names." link="RMCCharacterNames"]
+  - [textlink="3. Marines." link="RMCMarineRoleplayStandards"]
+  - [textlink="4. Command." link="RMCCommandRoleplay"]
+  - [textlink="5. Xenonids." link="RMCXenoRoleplay"]
+  - [textlink="6. Survivors." link="RMCSurvivorRoleplay"]
+  - [textlink="7. Hostile Factions." link="RMCHostileFactionRoleplay"]
 
-  - [textlink="Открыть правила сервера." link="RMCOverview"]
 </Document>
