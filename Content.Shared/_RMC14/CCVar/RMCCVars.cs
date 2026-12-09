@@ -588,7 +588,7 @@ public sealed partial class RMCCVars : CVars
         CVarDef.Create("rmc.larva_queue_roundstart_delay_seconds", 900, CVar.REPLICATED | CVar.SERVER);
 
     public static readonly CVarDef<int> RMCLarvaQueueWaitSeconds =
-        CVarDef.Create("rmc.larva_queue_wait_seconds", 300, CVar.REPLICATED | CVar.SERVER);
+        CVarDef.Create("rmc.larva_queue_wait_seconds", 120, CVar.REPLICATED | CVar.SERVER);
 
     public static readonly CVarDef<int> RMCLarvaQueueOfferTimeoutSeconds =
         CVarDef.Create("rmc.larva_queue_offer_timeout_seconds", 30, CVar.REPLICATED | CVar.SERVER);
