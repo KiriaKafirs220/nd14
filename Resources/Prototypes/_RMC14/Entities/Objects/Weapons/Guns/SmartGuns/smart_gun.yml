@@ -35,15 +35,17 @@
     medium: 0.75
     heavy: 0.806
   - type: Sprite
-    sprite: _RMC14/Objects/Weapons/Guns/SmartGuns/ml66a.rsi
+# ND edit
+    sprite: _ND/Objects/Weapons/Guns/SmartGuns/m56b.rsi
     layers:
     - state: base
-      sprite: _RMC14/Objects/Weapons/Guns/SmartGuns/ml66a.rsi
+      sprite: _ND/Objects/Weapons/Guns/SmartGuns/m56b.rsi
     - state: mag-0
-      sprite: _RMC14/Objects/Weapons/Guns/SmartGuns/ml66a.rsi
+      sprite: _ND/Objects/Weapons/Guns/SmartGuns/m56b.rsi
       map: [ "enum.GunVisualLayers.Mag" ]
   - type: Clothing
-    sprite: _RMC14/Objects/Weapons/Guns/SmartGuns/ml66a.rsi
+    sprite: _ND/Objects/Weapons/Guns/SmartGuns/m56b.rsi
+# ND end edit
     slots:
     - suitStorage
     - Back
@@ -160,7 +162,8 @@
   parent: RMCSmartGunNoCamo
   id: RMCSmartGun
   components:
-  - type: Sprite # ND
+# ND edit
+  - type: Sprite
     sprite: _ND/Objects/Weapons/Guns/SmartGuns/m56b.rsi
     layers:
     - state: base
@@ -171,13 +174,14 @@
     - sprite: _RMC14/Objects/Weapons/Guns/Attachments/barrel.rsi
       state: m56_barrel
       offset: 0.625, 0
-#  - type: ItemCamouflage # ND
+#  - type: ItemCamouflage
 #    colors:
 #      Jungle: "#ccd08d"
 #      Desert: "#ffd2a6"
 #      Snow: "#ddcbc9"
 #      Classic: "#c7e7d9"
 #      Urban: "#acb8c7"
+# ND end edit
 
 - type: entity
   parent: RMCSmartGun
