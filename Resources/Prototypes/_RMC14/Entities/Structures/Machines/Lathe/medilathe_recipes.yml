@@ -260,14 +260,3 @@
   completetime: 4
   materials:
     RMCPlastic: 375 # 300
-
-# ND edit
-- type: latheRecipe
-  id: RMCBeakerHighCapacity
-  name: nd-beaker-high-capacity
-  result: RMCBeakerHighCapacity
-  completetime: 4
-  materials:
-    CMGlass: 3500
-    RMCPlastic: 1500
-# ND end edit
