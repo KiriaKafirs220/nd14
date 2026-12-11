@@ -28,7 +28,7 @@
 - type: entity
   id: ActionXenoNeuroSpitQueen
   parent: ActionXenoBase
-  name: Neurotoxic spit (10)
+  name: Neurotoxic spit (50)
   description: Launches a projectile that will deal damage to the first enemy that it hits.
   components:
   - type: Action
@@ -36,7 +36,7 @@
     icon:
       sprite: _RMC14/Actions/xeno_actions.rsi
       state: shift_spit_neurotoxin
-    useDelay: 0.5
+    useDelay: 2.5
   - type: TargetAction
     repeat: true
     range: 15
@@ -50,4 +50,4 @@
     id: ActionXenoNeuroSpitQueen
     ids:
     - ActionXenoChargedSpitQueen
-    cooldown: 1.0
+    cooldown: 2.5

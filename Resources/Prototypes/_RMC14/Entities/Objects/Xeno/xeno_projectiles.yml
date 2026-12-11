@@ -125,12 +125,12 @@
   - type: XenoSlowingSpitProjectile
     armorResistsKnockdown: false
 # ND edit
-    slow: 1.5
-    paralyze: 1.0
+    slow: 0
+    paralyze: 4.0
   - type: XenoProjectile
     deleteOnFriendlyXeno: false
   - type: ProjectileMaxRange
-    max: 5
+    max: 4
 # ND end edit
   - type: RMCProjectileAccuracy
     accuracy: 125

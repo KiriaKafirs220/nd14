@@ -260,11 +260,11 @@
 # ND edit
   - type: XenoSpit
     projectileId: XenoChargedSpitProjectile
-    plasmaCost: 50
+    plasmaCost: 25
     speed: 30
   - type: XenoSlowingSpit
     projectileId: XenoQueenNeuroSpitProjectile
-    plasmaCost: 10
+    plasmaCost: 50
     speed: 30
 # ND end edit
   - type: CommendationGiver
