@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from cmss13 at https://github.com/cmss13-devs/cmss13/blob/cfa259bbd2d627ed94a359fa8c0dec63006f49fa/icons/mob/hud/actions_xeno.dmi, new sprites by Aleksh. Space Stories action icons from https://github.com/MetalSage/space-stories-cm14/tree/ec56b066f3378c4472d14c2812d7423616f38634/Resources/Textures/_Stories/Actions/xeno_actions.rsi",
+    "copyright": "Taken from cmss13 at https://github.com/cmss13-devs/cmss13/blob/cfa259bbd2d627ed94a359fa8c0dec63006f49fa/icons/mob/hud/actions_xeno.dmi, new sprites by Aleksh. Space Stories action icons from https://github.com/MetalSage/space-stories-cm14/tree/ec56b066f3378c4472d14c2812d7423616f38634/Resources/Textures/_Stories/Actions/xeno_actions.rsi. xeno_spit_neuro modified by Vermidia (Github). store_acid 0-5 made by Vermidia (Github).",
     "size": {
         "x": 32,
         "y": 32
@@ -537,6 +537,27 @@
         },
         {
             "name": "gas_mine_empowered"
+        },
+        {
+            "name": "xeno_spit_neuro"
+        },
+        {
+            "name": "store_acid_0"
+        },
+        {
+            "name": "store_acid_1"
+        },
+        {
+            "name": "store_acid_2"
+        },
+        {
+            "name": "store_acid_3"
+        },
+        {
+            "name": "store_acid_4"
+        },
+        {
+            "name": "store_acid_5"
         }
     ]
 }

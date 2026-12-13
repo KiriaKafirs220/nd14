@@ -38585,36 +38585,48 @@ entities:
     components:
     - type: Transform
       parent: 5
+    - type: Action
+      container: 5
   - uid: 8
     mapInit: true
     paused: true
     components:
     - type: Transform
       parent: 7
+    - type: Action
+      container: 7
   - uid: 10
     mapInit: true
     paused: true
     components:
     - type: Transform
       parent: 9
+    - type: Action
+      container: 9
   - uid: 12
     mapInit: true
     paused: true
     components:
     - type: Transform
       parent: 11
+    - type: Action
+      container: 11
   - uid: 14
     mapInit: true
     paused: true
     components:
     - type: Transform
       parent: 13
+    - type: Action
+      container: 13
   - uid: 16
     mapInit: true
     paused: true
     components:
     - type: Transform
       parent: 15
+    - type: Action
+      container: 15
 - proto: ArmorHelmetM10
   entities:
   - uid: 17
@@ -38842,13 +38854,6 @@ entities:
     components:
     - type: Transform
       pos: 49.329617,143.34837
-      parent: 1
-- proto: ChessBoard
-  entities:
-  - uid: 56
-    components:
-    - type: Transform
-      pos: 123.51277,76.55778
       parent: 1
 - proto: Cigar
   entities:
@@ -67461,11 +67466,6 @@ entities:
     - type: Transform
       pos: 220.76979,186.88997
       parent: 1
-    - type: UserInterface
-      actors:
-        enum.StorageUiKey.Key:
-        - invalid
-    - type: ActiveUserInterface
   - uid: 5317
     components:
     - type: Transform
@@ -69609,73 +69609,6 @@ entities:
     components:
     - type: Transform
       pos: 197.5,61.5
-      parent: 1
-- proto: CMIV
-  entities:
-  - uid: 5696
-    components:
-    - type: Transform
-      pos: 166.5,155.5
-      parent: 1
-  - uid: 5697
-    components:
-    - type: Transform
-      pos: 141.5,53.5
-      parent: 1
-  - uid: 5698
-    components:
-    - type: Transform
-      pos: 145.5,53.5
-      parent: 1
-  - uid: 5699
-    components:
-    - type: Transform
-      pos: 145.5,61.5
-      parent: 1
-  - uid: 5700
-    components:
-    - type: Transform
-      pos: 141.5,61.5
-      parent: 1
-  - uid: 5701
-    components:
-    - type: Transform
-      pos: 155.5,65.5
-      parent: 1
-  - uid: 5702
-    components:
-    - type: Transform
-      pos: 146.5,66.5
-      parent: 1
-  - uid: 5703
-    components:
-    - type: Transform
-      pos: 140.5,66.5
-      parent: 1
-  - uid: 5704
-    components:
-    - type: Transform
-      pos: 146.5,48.5
-      parent: 1
-  - uid: 5705
-    components:
-    - type: Transform
-      pos: 140.5,48.5
-      parent: 1
-  - uid: 5706
-    components:
-    - type: Transform
-      pos: 156.5,155.5
-      parent: 1
-  - uid: 5707
-    components:
-    - type: Transform
-      pos: 171.5,154.5
-      parent: 1
-  - uid: 5708
-    components:
-    - type: Transform
-      pos: 166.5,161.5
       parent: 1
 - proto: CMJanitorialCart
   entities:
@@ -128914,6 +128847,80 @@ entities:
       parent: 1
     - type: ApcPowerReceiver
       needsPower: False
+- proto: RMCChessBoard
+  entities:
+  - uid: 56
+    components:
+    - type: Transform
+      pos: 123.51277,76.55778
+      parent: 1
+- proto: RMCIVStand
+  entities:
+  - uid: 5696
+    components:
+    - type: Transform
+      pos: 166.5,155.5
+      parent: 1
+  - uid: 5697
+    components:
+    - type: Transform
+      pos: 141.5,53.5
+      parent: 1
+  - uid: 5698
+    components:
+    - type: Transform
+      pos: 145.5,53.5
+      parent: 1
+  - uid: 5699
+    components:
+    - type: Transform
+      pos: 145.5,61.5
+      parent: 1
+  - uid: 5700
+    components:
+    - type: Transform
+      pos: 141.5,61.5
+      parent: 1
+  - uid: 5701
+    components:
+    - type: Transform
+      pos: 155.5,65.5
+      parent: 1
+  - uid: 5702
+    components:
+    - type: Transform
+      pos: 146.5,66.5
+      parent: 1
+  - uid: 5703
+    components:
+    - type: Transform
+      pos: 140.5,66.5
+      parent: 1
+  - uid: 5704
+    components:
+    - type: Transform
+      pos: 146.5,48.5
+      parent: 1
+  - uid: 5705
+    components:
+    - type: Transform
+      pos: 140.5,48.5
+      parent: 1
+  - uid: 5706
+    components:
+    - type: Transform
+      pos: 156.5,155.5
+      parent: 1
+  - uid: 5707
+    components:
+    - type: Transform
+      pos: 171.5,154.5
+      parent: 1
+  - uid: 5708
+    components:
+    - type: Transform
+      pos: 166.5,161.5
+      parent: 1
 - proto: d6Dice
   entities:
   - uid: 16551
@@ -141135,6 +141142,8 @@ entities:
     components:
     - type: Transform
       parent: 18640
+    - type: Action
+      container: 18640
 - proto: RMCAIConsoleARES
   entities:
   - uid: 18642
@@ -143074,11 +143083,6 @@ entities:
     - type: Transform
       pos: 187.36455,78.917046
       parent: 1
-    - type: UserInterface
-      actors:
-        enum.StorageUiKey.Key:
-        - invalid
-    - type: ActiveUserInterface
   - uid: 18994
     components:
     - type: Transform
@@ -177360,7 +177364,6 @@ entities:
           volume: -5
         path: /Audio/_RMC14/Explosion/armbomb.ogg
       beepInterval: 10
-      user: invalid
       timeRemaining: 4
   - uid: 24067
     components:

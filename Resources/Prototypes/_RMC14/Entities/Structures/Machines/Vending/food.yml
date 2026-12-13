@@ -219,7 +219,7 @@
     sections:
     - name: Prepared Meals
       entries:
-      - id: RMCMREWeYa
+      - id: RMCMREWeYaPMC
         name: PMC Combat Ration
         amount: 15
       - id: RMCMarinePreparedMealPMCIkanBakar
@@ -370,7 +370,7 @@
     sections:
     - name: Chess
       entries:
-      - id: ChessBoard
+      - id: RMCChessBoard
         amount: 5
     - name: White Pieces
       entries:
