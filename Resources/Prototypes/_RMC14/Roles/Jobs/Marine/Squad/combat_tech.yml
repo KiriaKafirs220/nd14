@@ -5,10 +5,12 @@
   description: cm-job-description-combat-tech
   newToJobInfo: rmc-new-to-job-combat-tech
   playTimeTracker: CMJobCombatTech
-  requirements:
-  - !type:DepartmentTimeRequirement
-    department: CMSquad
-    time: 18000 # 5 hours
+# ND edit
+#  requirements:
+#  - !type:DepartmentTimeRequirement
+#    department: CMSquad
+#    time: 18000 # 5 hours
+# ND end edit
   ranks:
     RMCRankCorporal:
     - !type:RoleTimeRequirement
