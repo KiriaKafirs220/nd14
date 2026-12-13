@@ -34,11 +34,11 @@
     - type: Skills
       skills:
         RMCSkillEndurance: 1
-        RMCSkillFirearms: 0
+        RMCSkillFirearms: 1
         RMCSkillFireman: 1
         RMCSkillIntel: 1
         RMCSkillJtac: 3
-        RMCSkillLeadership: 2
+        RMCSkillLeadership: 3
         RMCSkillMedical: 3
         RMCSkillOverwatch: 1
         RMCSkillPolice: 1
