@@ -5,10 +5,12 @@
   description: rmc-job-description-doctor
   newToJobInfo: rmc-new-to-job-doctor
   playTimeTracker: CMJobDoctor
-  requirements:
-  - !type:TotalJobsTimeRequirement
-    group: CMJobsMedical
-    time: 3600 # 1 hour
+# ND edit
+#  requirements:
+#  - !type:TotalJobsTimeRequirement
+#    group: CMJobsMedical
+#    time: 3600 # 1 hour
+# ND end edit
   ranks:
     RMCRankSecondLT: []
   startingGear: CMGearDoctor

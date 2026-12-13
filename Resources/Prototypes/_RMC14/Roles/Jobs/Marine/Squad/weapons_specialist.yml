@@ -5,10 +5,12 @@
   description: cm-job-description-weapons-specialist
   newToJobInfo: rmc-new-to-job-weapons-specialist
   playTimeTracker: CMJobWeaponsSpecialist
-  requirements:
-  - !type:DepartmentTimeRequirement
-    department: CMSquad
-    time: 36000 # 10 hours
+# ND edit
+#  requirements:
+#  - !type:DepartmentTimeRequirement
+#    department: CMSquad
+#    time: 36000 # 10 hours
+# ND end edit
   ranks:
     RMCRankSergeant:
     - !type:RoleTimeRequirement

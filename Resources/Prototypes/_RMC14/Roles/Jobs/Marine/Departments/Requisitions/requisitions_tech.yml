@@ -5,10 +5,12 @@
   description: cm-job-description-cargotech
   newToJobInfo: rmc-new-to-job-req-tech
   playTimeTracker: CMJobCargoTech
-  requirements:
-  - !type:DepartmentTimeRequirement
-    department: CMSquad
-    time: 18000 # 5 hours
+# ND edit
+#  requirements:
+#  - !type:DepartmentTimeRequirement
+#    department: CMSquad
+#    time: 18000 # 5 hours
+# ND end edit 
   ranks:
     RMCRankLanceCorporal:
     - !type:RoleTimeRequirement

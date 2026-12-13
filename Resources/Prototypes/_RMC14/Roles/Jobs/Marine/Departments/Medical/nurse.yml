@@ -5,10 +5,12 @@
   description: rmc-job-description-nurse
   newToJobInfo: rmc-new-to-job-nurse
   playTimeTracker: CMJobNurse
-  requirements:
-  - !type:TotalDepartmentsTimeRequirement
-    group: CMDepartmentsHuman
-    time: 3600 # 1 hour
+# ND edit
+#  requirements:
+#  - !type:TotalDepartmentsTimeRequirement
+#    group: CMDepartmentsHuman
+#    time: 3600 # 1 hour
+# ND end edit
   ranks:
     RMCRankSergeant:
     - !type:RoleTimeRequirement
