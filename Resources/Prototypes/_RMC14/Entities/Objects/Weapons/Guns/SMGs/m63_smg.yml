@@ -18,6 +18,8 @@
     burstCooldown: 0.2
     soundGunshot:
       path: /Audio/_RMC14/Weapons/Guns/Gunshots/gun_m63.ogg
+      params:
+        volume: -1.5
   - type: RMCSelectiveFire
     baseFireModes:
     - SemiAuto
