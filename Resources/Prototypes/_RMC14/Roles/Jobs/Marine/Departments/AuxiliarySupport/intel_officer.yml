@@ -1,4 +1,4 @@
-﻿- type: job
+- type: job
   parent: CMJobBase
   id: CMIntelOfficer
   name: cm-job-name-intel
@@ -33,6 +33,9 @@
         RMCSkillCqc: 1
         RMCSkillEndurance: 1
         RMCSkillEngineer: 2
+# nd edit
+        RMCSkillVehicles: 2
+# nd edit
         RMCSkillFirearms: 1
         RMCSkillFireman: 1
         RMCSkillIntel: 2

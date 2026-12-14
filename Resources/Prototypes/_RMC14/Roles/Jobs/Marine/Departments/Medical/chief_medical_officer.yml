@@ -1,4 +1,4 @@
-﻿- type: job
+- type: job
   parent: CMJobBase
   id: CMCMO
   name: rmc-job-name-cmo
@@ -34,11 +34,13 @@
     - type: Skills
       skills:
         RMCSkillEndurance: 1
-        RMCSkillFirearms: 0
+# nd edit
+        RMCSkillFirearms: 1
+        RMCSkillLeadership: 3
+# nd edit
         RMCSkillFireman: 1
         RMCSkillIntel: 1
         RMCSkillJtac: 3
-        RMCSkillLeadership: 2
         RMCSkillMedical: 3
         RMCSkillOverwatch: 1
         RMCSkillPolice: 1

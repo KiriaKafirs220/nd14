@@ -43,7 +43,9 @@
         RMCSkillFireman: 2
         RMCSkillIntel: 1
         RMCSkillJtac: 3
-        RMCSkillLeadership: 2
+# nd edit
+        RMCSkillLeadership: 3
+# nd edit
         RMCSkillMedical: 1
         RMCSkillMeleeWeapons: 1
         RMCSkillOverwatch: 1
