@@ -8,7 +8,9 @@
   icon: "RMCJobIconSurvivorSPPSpetsnazTrjientCommander"
   playTimeTracker: RMCJobSurvivorCO
   spawnMenuRoleName: SPP Spetsnaz D/SRU Commander (Trijent Special Survivor)
-  whitelisted: true
+# nd edit
+  whitelisted: false
+# nd edit
   whitelistParent: CMCommandingOfficer
   special:
   - !type:AddComponentSpecial

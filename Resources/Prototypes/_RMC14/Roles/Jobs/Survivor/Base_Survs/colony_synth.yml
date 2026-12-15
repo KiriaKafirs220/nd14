@@ -9,7 +9,9 @@
   startingGear: RMCGearSyntheticColonist
   icon: "RMCJobIconGenericColonistSynthetic"
   joinNotifyCrew: true
-  whitelisted: true
+# nd edit
+  whitelisted: false
+# nd edit
   whitelistParent: RMCJobSynthetic
   supervisors: cm-job-supervisors-colonists
   accessGroups:
