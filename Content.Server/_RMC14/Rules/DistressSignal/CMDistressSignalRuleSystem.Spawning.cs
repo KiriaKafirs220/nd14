@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Server.GameTicking;
 using Content.Server.RandomMetadata;
+using Content.Server.Spawners.Components;
 using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Shared._RMC14.Bioscan;
@@ -31,6 +32,7 @@ using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Utility;
 
 namespace Content.Server._RMC14.Rules.DistressSignal;
 
@@ -40,24 +42,77 @@ public sealed partial class CMDistressSignalRuleSystem
     private static readonly EntProtoId VehicleHumveeArcUnlock = "VehicleHumveeARC";
     private static readonly EntProtoId VehicleTankUnlock = "VehicleTank";
 
-    /// <summary>
-    /// Main handler for player spawning during the distress signal round.
-    /// Initializes the xeno map, sets up survivor jobs, applies job slot scaling,
-    /// selects and spawns xenos, and initializes dropships.
-    /// </summary>
-    private void OnRulePlayerSpawning(RulePlayerSpawningEvent ev)
+    private List<EntityUid> _xenoSpawnPoints = new List<EntityUid>();
+    private List<EntityUid> _xenoLeaderSpawnPoints = new List<EntityUid>();
+    private Dictionary<ProtoId<JobPrototype>, List<EntityUid>> _survivorSpawners = new Dictionary<ProtoId<JobPrototype>, List<EntityUid>>();
+
+    private void OnRMCPlayerSpawning(RMCPlayerSpawningEvent ev)
     {
-        var rule = TryGetActiveRuleEntity();
-        if (!rule.HasValue)
+        var player = ev.Player;
+        var assignment = player.AssignedJob;
+        var session = player.Session;
+
+        if (assignment == null)
             return;
 
-        var comp = rule.Value.Comp;
-
-        if (OperationName == null && TryComp<RandomMetadataComponent>(rule.Value, out var metadata) && metadata.NameSegments != null)
-            OperationName = MetaData(rule.Value).EntityName;
-
-        if (!InitializeXenoMap(rule.Value, comp))
+        var rule = TryGetActiveRule();
+        if (rule is not { } comp)
             return;
+
+        if (assignment.JobID == comp.XenoSelectableJob.Id)
+        {
+            var xenoEnt = SpawnXenoEnt(comp.LarvaEnt, session, true, comp, _xenoSpawnPoints, _xenoLeaderSpawnPoints);
+
+            if (!_mind.TryGetMind(session.UserId, out var mind))
+                mind = _mind.CreateMind(session.UserId);
+
+            _mind.TransferTo(mind.Value, xenoEnt);
+        }
+        else if (assignment.JobID == comp.QueenJob.Id)
+        {
+            var xenoEnt = SpawnXenoEnt(comp.QueenEnt, session, false, comp, _xenoSpawnPoints, _xenoLeaderSpawnPoints);
+
+            if (!_mind.TryGetMind(session.UserId, out var mind))
+                mind = _mind.CreateMind(session.UserId);
+
+            _mind.TransferTo(mind.Value, xenoEnt);
+        }
+        else if (comp.SurvivorJobs.Any(item => item.Job == assignment.JobID)
+            || comp.IgnoreMaximumSurvivorJobs.Contains(assignment.JobID))
+        {
+            SpawnSurvivor(player, comp);
+        }
+        else
+        {
+            return;
+        }
+
+        ev.Handled = true;
+    }
+
+    private void OnInitializingAssignments(InitializingAssignmentsEvent ev)
+    {
+        if (TryGetActiveRuleEntity() is not { } rule)
+            return;
+
+        var ruleComp = rule.Comp;
+        var spawnComp = EnsureComp<CMDistressSignalSpawningComponent>(rule);
+
+        var survAssignment = spawnComp.SurvivorAssignment;
+        ev.MetaJobAssignments.Add(survAssignment);
+
+        // TODO RMC14 this isn't the ideal place for this initialization work
+        if (OperationName == null && TryComp<RandomMetadataComponent>(rule, out var metadata) && metadata.NameSegments != null)
+            OperationName = MetaData(rule).EntityName;
+
+        if (!InitializeXenoMap(rule, ruleComp))
+            return;
+
+        if (!_spawnedDropships)
+        {
+            _spawnedDropships = true;
+            InitializeDropships(ruleComp);
+        }
 
         var roundInfoEnt = Spawn(null, MapCoordinates.Nullspace);
         var roundInfo = EnsureComp<RMCRoundInfoComponent>(roundInfoEnt);
@@ -67,86 +122,92 @@ public sealed partial class CMDistressSignalRuleSystem
         _pvs.AddGlobalOverride(roundInfoEnt);
         Log.Info($"RoundInfo set: op='{roundInfo.OperationName}' planet='{roundInfo.PlanetName}'");
 
-        SetupSurvivorJobs(comp);
-        ApplyJobSlotScaling(comp, ev);
+        // survivor assignments
+        SetupSurvivorJobs(ruleComp);
+        foreach (var (job, count) in ruleComp.SurvivorJobs)
+        {
+            if (!_prototypes.TryIndex(job, out var jobProto))
+                continue;
+            var assignment = new JobAssignment(jobProto, null);
+            assignment.AssignmentLimit = count > -1 ? count : null;
+            survAssignment.Assignments.Add(assignment);
+            ev.JobAssignments[job] = new List<JobAssignment> { assignment };
+        }
+        foreach (var job in ruleComp.IgnoreMaximumSurvivorJobs)
+        {
+            if (!_prototypes.TryIndex(job, out var jobProto))
+                continue;
+            var assignment = new JobAssignment(jobProto, null);
+            assignment.AssignmentLimit = 1;
+            ev.JobAssignments[job] = new List<JobAssignment> { assignment };
+        }
 
-        var initialPlayerCount = ev.PlayerPool.Count;
-        SelectAndSpawnXenos(comp, ev, initialPlayerCount);
-        SpawnSurvivors(comp, ev, initialPlayerCount);
-
-        if (_spawnedDropships) return;
-
-        _spawnedDropships = true;
-        InitializeDropships(comp);
-    }
-
-    /// <summary>
-    /// Handles giving xenos burrowed larva if there aren't enough xeno players,
-    /// OR adds a burrowed larva debt to the hive if there are too many xeno players spawned in.
-    /// </summary>
-    /// <param name="ev"></param>
-    private void OnRulePlayerJobsAssigned(RulePlayerJobsAssignedEvent ev)
-    {
-        var rule = TryGetActiveRuleEntity();
-        if (!rule.HasValue)
+        if (!ruleComp.SpawnXenos)
             return;
 
-        var marineQuery = AllEntityQuery<MarineComponent, MindContainerComponent>();
-        var marineCount = 0;
-        var marineTotalRoleWeight = 0.0f;
-        while (marineQuery.MoveNext(out var marineUid, out _, out var mindContainer))
+        ev.JobAssignments[ruleComp.XenoSelectableJob] = new List<JobAssignment> {
+                new JobAssignment(_prototypes.Index(ruleComp.XenoSelectableJob), null)
+            };
+
+        var queenAssignment = new JobAssignment(_prototypes.Index(ruleComp.QueenJob), null)
         {
-            if (!TryComp<MindComponent>(mindContainer.Mind, out var mind))
-                continue;
+            AssignmentLimit = 1
+        };
+        ev.JobAssignments[ruleComp.QueenJob] = new List<JobAssignment> {
+                queenAssignment
+            };
+    }
 
-            foreach (var roleId in mind.MindRoles)
-            {
-                if (!TryComp<MindRoleComponent>(roleId, out var mindRole))
-                    continue;
+    private void OnCollectingAssignments(CollectingAssignmentsEvent ev)
+    {
+        if (TryGetActiveRuleEntity() is not { } rule)
+            return;
 
-                if (mindRole.JobPrototype == null || !_prototypes.TryIndex(mindRole.JobPrototype, out var proto))
-                    continue;
+        var ruleComp = rule.Comp;
+        var spawnComp = EnsureComp<CMDistressSignalSpawningComponent>(rule);
 
-                marineCount += 1;
-                marineTotalRoleWeight += proto.RoleWeight;
-                break;
-            }
-        }
+        var survAssignment = spawnComp.SurvivorAssignment;
 
-        var xenoQuery = AllEntityQuery<XenoComponent, MindContainerComponent>();
-        var xenoCount = 0;
-        while (xenoQuery.MoveNext(out var xenoUid, out _, out var mindContainer))
+        var roleWeights = GetRoleWeights(ev.ProcessedPlayers);
+
+        // surv limit
+        survAssignment.AssignmentLimit = GetRoundstartSurvCount(roleWeights);
+
+        if (ev.JobAssignments.TryGetValue(ruleComp.XenoSelectableJob, out var xenoAssignments))
+            xenoAssignments[0].AssignmentLimit = GetRoundstartXenoCount(roleWeights).XenoCount;
+
+        // marine slot modifications
+        // marine slots use station job slots. StationJobsSystem is responsible for converting
+        // job slots into assignments. Thus this system must handle the event before StationJobsSystem.
+        ApplyJobSlotScaling(ruleComp, roleWeights.MarineWeight, roleWeights.AssignedCount);
+    }
+
+    private void OnReplaceJob(ref ReplaceJobEvent ev)
+    {
+        if (TryGetActiveRule() is not { } rule)
+            return;
+
+        if (rule.SurvivorJobOverrides != null
+            && rule.SurvivorJobOverrides.TryGetValue(ev.JobId, out var replacementJob))
         {
-            if (!HasComp<MindComponent>(mindContainer.Mind))
-                continue;
-
-            xenoCount += 1;
+            Log.Debug($"Replacing {ev.JobId} preference with {replacementJob}");
+            // replace original survivor job with the overriden one
+            ev.JobId = replacementJob;
         }
+    }
 
-        var desiredXenoCount = GetDesiredRoundstartXenoCount(marineTotalRoleWeight);
-        if (desiredXenoCount > xenoCount)
-        {
-            // add burrowed for each xeno player we are missing
-            _hive.ChangeBurrowedLarva(desiredXenoCount - xenoCount);
-        }
-        else if (desiredXenoCount < xenoCount)
-        {
-            // The estimated xeno limit gave too many xenos. Add a debt to the hive that prevents
-            // late joins from giving burrowed larva until the debt is paid, in order to
-            // get the xeno : marine ratio back to where we want it.
-            _hive.ChangeBurrowedLarvaDebt(xenoCount - desiredXenoCount);
-        }
+    private void OnRoundstartPlayersSpawned(RoundstartPlayersSpawnedEvent ev)
+    {
+        if (TryGetActiveRule() is not { SpawnXenos: true } rule ||
+            !ev.JobAssignments.ContainsKey(rule.XenoSelectableJob))
+            return;
 
-        Log.Info($"""
-            Round start player spawning info:
-              Marine count:       {marineCount}
-              Marine role weight: {marineTotalRoleWeight:F2}
-              Xeno count:         {xenoCount}
-              Desired xeno count: {desiredXenoCount}
-              Burrowed amount:    {desiredXenoCount - xenoCount}
-              CMMarinesPerXeno:   {_marinesPerXeno:F2}
-              Actual ratio:       {marineTotalRoleWeight / desiredXenoCount:F2}
-            """);
+        var weights = GetRoleWeights(ev.ProcessedPlayers);
+        var (desiredXenos, remainder) = GetRoundstartXenoCount(weights);
+        var assignedXenos = (int) weights.XenoWeight;
+        _hive.ApplyRoundstartLarvaBalance(desiredXenos - assignedXenos, remainder);
+
+        Log.Info($"Roundstart role weights: {weights.MarineWeight:F2} marines, {weights.SurvivorWeight:F2} survivors, {assignedXenos} of {desiredXenos} xenos assigned.");
     }
 
     private bool InitializeXenoMap(Entity<CMDistressSignalRuleComponent> rule, CMDistressSignalRuleComponent comp)
@@ -174,6 +235,28 @@ public sealed partial class CMDistressSignalRuleSystem
         {
             var bioscan = Spawn(null, MapCoordinates.Nullspace);
             EnsureComp<BioscanComponent>(bioscan);
+        }
+
+        _xenoSpawnPoints.Clear();
+        var spawnQuery = AllEntityQuery<XenoSpawnPointComponent>();
+        while (spawnQuery.MoveNext(out var spawnUid, out _))
+        {
+            _xenoSpawnPoints.Add(spawnUid);
+        }
+
+        _xenoLeaderSpawnPoints.Clear();
+        var leaderSpawnQuery = AllEntityQuery<XenoLeaderSpawnPointComponent>();
+        while (leaderSpawnQuery.MoveNext(out var spawnUid, out _))
+        {
+            _xenoLeaderSpawnPoints.Add(spawnUid);
+        }
+
+        _survivorSpawners.Clear();
+        var spawnerQuery = EntityQueryEnumerator<SpawnPointComponent>();
+        while (spawnerQuery.MoveNext(out var spawnId, out var spawnComp))
+        {
+            if (spawnComp.Job is { } job)
+                _survivorSpawners.GetOrNew(job).Add(spawnId);
         }
 
         return true;
@@ -207,11 +290,9 @@ public sealed partial class CMDistressSignalRuleSystem
         }
     }
 
-    private void ApplyJobSlotScaling(CMDistressSignalRuleComponent comp, RulePlayerSpawningEvent ev)
+    private void ApplyJobSlotScaling(CMDistressSignalRuleComponent comp, float marines, float players)
     {
-        var totalPlayers = ev.PlayerPool.Count;
         var vehicleThreshold = _config.GetCVar(RMCCVars.RMCVehicleRoundstartThresholdPlayers);
-        var marines = GetRoundstartMarineMinimum(totalPlayers);
         var roundstartTank = _player.Sessions.Count() >= vehicleThreshold;
         var crewmanSlots = roundstartTank ? 2 : 0;
 
@@ -233,7 +314,7 @@ public sealed partial class CMDistressSignalRuleSystem
                         ? vehicleThreshold
                         : scaling.MinimumPlayers;
 
-                    var slots = minimumPlayers > 0 && totalPlayers < minimumPlayers
+                    var slots = minimumPlayers > 0 && players < minimumPlayers
                         ? 0
                         : _rmcStationJobs.GetSlots(marines, scaling.Factor, scaling.C, scaling.Min, scaling.Max);
 
@@ -257,7 +338,6 @@ public sealed partial class CMDistressSignalRuleSystem
                         }
                     }
 
-                    Log.Info($"Setting {job} to {slots} slots.");
                     _stationJobs.TrySetJobSlot(stationId, job, slots, stationJobs: stationJobs);
                 }
             }
@@ -279,100 +359,6 @@ public sealed partial class CMDistressSignalRuleSystem
 
         if (roundstartTank)
             RaiseLocalEvent(new TechUnlockVehicleEvent(VehicleTankUnlock));
-    }
-
-    /// <summary>
-    /// Selects xeno players based on job priorities and spawns them as queen or larva.
-    /// </summary>
-    /// <param name="comp">The distress signal rule component.</param>
-    /// <param name="ev">The rule player spawning event.</param>
-    private void SelectAndSpawnXenos(CMDistressSignalRuleComponent comp, RulePlayerSpawningEvent ev, int initialPlayerCount)
-    {
-        if (!comp.SpawnXenos)
-            return;
-
-        var xenoSpawnPoints = new List<EntityUid>();
-        var spawnQuery = AllEntityQuery<XenoSpawnPointComponent>();
-        while (spawnQuery.MoveNext(out var spawnUid, out _))
-        {
-            xenoSpawnPoints.Add(spawnUid);
-        }
-
-        var xenoLeaderSpawnPoints = new List<EntityUid>();
-        var leaderSpawnQuery = AllEntityQuery<XenoLeaderSpawnPointComponent>();
-        while (leaderSpawnQuery.MoveNext(out var spawnUid, out _))
-        {
-            xenoLeaderSpawnPoints.Add(spawnUid);
-        }
-
-        NetUserId? SpawnXeno(List<NetUserId> list, EntProtoId ent, bool doBurst = false)
-        {
-            var playerId = _random.PickAndTake(list);
-            if (!_player.TryGetSessionById(playerId, out var player))
-            {
-                Log.Error($"Failed to find player with id {playerId} during xeno selection.");
-                return null;
-            }
-
-            ev.PlayerPool.Remove(player);
-            GameTicker.PlayerJoinGame(player);
-            var xenoEnt = SpawnXenoEnt(ent, player, doBurst, comp, xenoSpawnPoints, xenoLeaderSpawnPoints);
-
-            if (!_mind.TryGetMind(playerId, out var mind))
-                mind = _mind.CreateMind(playerId);
-
-            _mind.TransferTo(mind.Value, xenoEnt);
-            return playerId;
-        }
-
-        var totalXenos = GetRoundstartXenoLimit(initialPlayerCount);
-        var priorities = Enum.GetValues<JobPriority>().Length;
-        var xenoCandidates = new List<NetUserId>[priorities];
-        for (var i = 0; i < priorities; i++)
-        {
-            xenoCandidates[i] = new();
-        }
-
-        foreach (var (id, profile) in ev.Profiles)
-        {
-            if (IsJobAllowed(id, comp.QueenJob) && profile.JobPriorities.TryGetValue(comp.QueenJob, out var p) && p > JobPriority.Never)
-                xenoCandidates[(int)p].Add(id);
-        }
-
-        NetUserId? queenSelected = null;
-        for (var i = priorities - 1; i >= 0; i--)
-        {
-            while (xenoCandidates[i].Count > 0)
-            {
-                queenSelected = SpawnXeno(xenoCandidates[i], comp.QueenEnt);
-                if (queenSelected != null) break;
-            }
-            if (queenSelected != null)
-            {
-                totalXenos--;
-                break;
-            }
-        }
-
-        for (var i = 0; i < priorities; i++)
-        {
-            xenoCandidates[i].Clear();
-        }
-
-        foreach (var (id, profile) in ev.Profiles)
-        {
-            if (id != queenSelected && IsJobAllowed(id, comp.XenoSelectableJob) && profile.JobPriorities.TryGetValue(comp.XenoSelectableJob, out var p) && p > JobPriority.Never)
-                xenoCandidates[(int)p].Add(id);
-        }
-
-        var selectedXenos = 0;
-        for (var i = priorities - 1; i >= 0; i--)
-        {
-            while (xenoCandidates[i].Count > 0 && selectedXenos < totalXenos)
-            {
-                if (SpawnXeno(xenoCandidates[i], comp.LarvaEnt, true) != null) selectedXenos++;
-            }
-        }
     }
 
     private EntityUid SpawnXenoEnt(EntProtoId ent, ICommonSession player, bool doBurst,
@@ -448,7 +434,8 @@ public sealed partial class CMDistressSignalRuleSystem
                     user: null,
                     startupTime: 1f,
                     hyperspaceTime: 1f,
-                    offset: true))
+                    offset: true,
+                    source: DropshipLaunchSource.RoundInit))
                 {
                     continue;
                 }

@@ -5,6 +5,7 @@ using Content.Shared._RMC14.Damage;
 using Content.Shared._RMC14.Gibbing;
 using Content.Shared._RMC14.Hands;
 using Content.Shared._RMC14.Medical.Unrevivable;
+using Content.Shared._RMC14.MotionDetector;
 using Content.Shared._RMC14.Sprite;
 using Content.Shared._RMC14.Stealth;
 using Content.Shared._RMC14.Stun;
@@ -88,6 +89,7 @@ public abstract partial class SharedXenoParasiteSystem : EntitySystem
     [Dependency] private RMCUnrevivableSystem _unrevivable = default!;
     [Dependency] private SharedRMCActionsSystem _rmcActions = default!;
     [Dependency] private RMCTemporaryInvincibilitySystem _invincibility = default!;
+    [Dependency] private MotionDetectorSystem _motionDetector = default!;
 
     private const CollisionGroup LeapCollisionGroup = CollisionGroup.InteractImpassable;
     private const CollisionGroup ThrownCollisionGroup = CollisionGroup.InteractImpassable | CollisionGroup.BarricadeImpassable;
@@ -461,6 +463,9 @@ public abstract partial class SharedXenoParasiteSystem : EntitySystem
 
         var ev = new VictimInfectedChangedEvent(victim);
         RaiseLocalEvent(ref ev);
+
+        // Removes the MotionDetectorTrackedComponent from the victim if they didn't have it before infection.
+        _motionDetector.RemoveTempTrackedComponent(victim.Owner);
     }
 
     private void OnVictimInfectedCancel<T>(Entity<VictimInfectedComponent> victim, ref T args) where T : CancellableEntityEventArgs

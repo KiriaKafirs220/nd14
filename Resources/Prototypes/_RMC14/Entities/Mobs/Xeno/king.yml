@@ -9,6 +9,12 @@
   name: King
   description: The end of the line.
   components:
+  - type: RMCKeybindActions
+    actions:
+      XenoPrimaryOne: [ ActionXenoRend ]
+      XenoPrimaryTwo: [ ActionXenoDoom ]
+      XenoPrimaryThree: [ ActionXenoDestroy ]
+      XenoPrimaryFour: [ ActionXenoBulwarkOfTheHive ]
   - type: Sprite
     sprite: _CM/Mobs/Xenos/Tier4/King/king.rsi # nd sprite change
   - type: MobState
@@ -57,7 +63,7 @@
   - type: CMArmor
     xenoArmor: 45
     explosionArmor: 70
-  - type: InnateCommandSpeech
+  - type: StaticCommandSpeech
   - type: XenoClaws
     clawType: VerySharp
   - type: MeleeWeapon

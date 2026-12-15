@@ -260,8 +260,11 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
         _xenoNestedQuery = GetEntityQuery<XenoNestedComponent>();
 
         SubscribeLocalEvent<LoadingMapsEvent>(OnMapLoading);
-        SubscribeLocalEvent<RulePlayerSpawningEvent>(OnRulePlayerSpawning);
-        SubscribeLocalEvent<RulePlayerJobsAssignedEvent>(OnRulePlayerJobsAssigned);
+        SubscribeLocalEvent<RMCPlayerSpawningEvent>(OnRMCPlayerSpawning);
+        SubscribeLocalEvent<InitializingAssignmentsEvent>(OnInitializingAssignments);
+        SubscribeLocalEvent<CollectingAssignmentsEvent>(OnCollectingAssignments, before: [typeof(StationJobsSystem)]);
+        SubscribeLocalEvent<ReplaceJobEvent>(OnReplaceJob);
+        SubscribeLocalEvent<RoundstartPlayersSpawnedEvent>(OnRoundstartPlayersSpawned);
         SubscribeLocalEvent<PlayerSpawningEvent>(OnPlayerSpawning,
              before: [typeof(ArrivalsSystem), typeof(SpawnPointSystem)]);
         SubscribeLocalEvent<RoundEndMessageEvent>(OnRoundEndMessage);
