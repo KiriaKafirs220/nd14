@@ -134,22 +134,23 @@ public sealed partial class SquadLeaderTrackerSystem : EntitySystem
 
     private void OnMapInit(Entity<SquadLeaderTrackerComponent> ent, ref MapInitEvent args)
     {
-        UpdateDirection(ent);
         if (!_squad.TryGetMemberSquad(ent.Owner, out var squad))
+        {
+            UpdateDirection(ent);
             return;
+        }
 
-        UpdateDirection(ent, squad: Name(squad));
+        UpdateDirection(ent, squad: squad.Owner);
         ent.Comp.Fireteams = squad.Comp.Fireteams;
         Dirty(ent);
     }
 
     private void OnRemove(Entity<SquadLeaderTrackerComponent> ent, ref ComponentRemove args)
     {
-        _prototypeManager.TryIndex(ent.Comp.Mode, out var trackerMode);
-        if(trackerMode == null)
-            return;
-
-        _alerts.ClearAlert(ent, trackerMode.Alert);
+        if (ent.Comp.Mode == SquadLeaderMode)
+            _alerts.ClearAlertCategory(ent, SquadTrackerCategory);
+        else if (_prototypeManager.TryIndex(ent.Comp.Mode, out var trackerMode))
+            _alerts.ClearAlert(ent, trackerMode.Alert);
     }
 
     private void OnSquadLeaderTrackerClicked(Entity<SquadLeaderTrackerComponent> ent, ref SquadLeaderTrackerClickedEvent args)
@@ -219,23 +220,21 @@ public sealed partial class SquadLeaderTrackerSystem : EntitySystem
             return;
         }
 
-        // Can't call Name() clientside
         if (_net.IsClient)
             return;
 
         MapCoordinates? location = null;
-        var squadName = "";
+        EntityUid? targetSquad = null;
 
         // Update this here so there is no need to wait for the next delayed update for a smoother experience.
-        if (ent.Comp.Target != null)
+        if (ent.Comp.Target is { } targetUid)
         {
-            location = _transform.GetMapCoordinates(ent.Comp.Target.Value);
-            if (_squadMemberQuery.TryComp(ent.Comp.Target.Value, out var squad) &&
-                squad.Squad is { } memberSquadName)
-                squadName = Name(memberSquadName);
+            location = _transform.GetMapCoordinates(targetUid);
+            if (_squadMemberQuery.TryComp(targetUid, out var member))
+                targetSquad = member.Squad;
         }
 
-        UpdateDirection(ent, location, squadName);
+        UpdateDirection(ent, location, targetSquad);
     }
 
     private void OnLeaderTrackerSelectTargetEvent(Entity<SquadLeaderTrackerComponent> ent, ref LeaderTrackerSelectTargetEvent args)
@@ -501,19 +500,22 @@ public sealed partial class SquadLeaderTrackerSystem : EntitySystem
         }
     }
 
-    private void UpdateDirection(Entity<SquadLeaderTrackerComponent> ent, MapCoordinates? coordinates = null, string squad = "")
+    private void UpdateDirection(Entity<SquadLeaderTrackerComponent> ent, MapCoordinates? coordinates = null, EntityUid? squad = null)
     {
         _alerts.ClearAlertCategory(ent, SquadTrackerCategory);
 
-        _prototypeManager.TryIndex(ent.Comp.Mode, out var trackerMode);
-        if(trackerMode == null)
+        if (!_prototypeManager.TryIndex(ent.Comp.Mode, out var trackerMode))
             return;
 
         var alert = trackerMode.Alert;
         var severity = TrackerSystem.CenterSeverity;
 
-        if (ent.Comp.Mode == SquadLeaderMode)
-            alert += squad;
+        if (ent.Comp.Mode == SquadLeaderMode &&
+            TryComp(squad, out SquadTeamComponent? team) &&
+            team.TrackerAlert is { } trackerAlert)
+        {
+            alert = trackerAlert;
+        }
 
         if (coordinates != null)
             severity = _tracker.GetAlertSeverity(ent.Owner, coordinates.Value);
@@ -643,7 +645,6 @@ public sealed partial class SquadLeaderTrackerSystem : EntitySystem
                 continue;
 
             tracker.UpdateAt = time + tracker.UpdateEvery;
-            var targetSquadName = "";
 
             // Swap target to the new SquadLeader after it is swapped.
             if (tracker.Target != null && tracker.Mode == SquadLeaderMode && !HasComp<SquadLeaderComponent>(tracker.Target))
@@ -654,10 +655,9 @@ public sealed partial class SquadLeaderTrackerSystem : EntitySystem
                     _squad.TryGetSquadLeader((targetSquad, team), out var leader))
                 {
                     SetTarget((uid, tracker), leader);
-                    targetSquadName = Name(targetSquad);
                     var targetCoordinates = _transform.GetMapCoordinates(tracker.Target.Value);
 
-                    UpdateDirection((uid, tracker), targetCoordinates, targetSquadName);
+                    UpdateDirection((uid, tracker), targetCoordinates, targetSquad);
                     continue;
                 }
             }
@@ -672,37 +672,35 @@ public sealed partial class SquadLeaderTrackerSystem : EntitySystem
                         _fireteamLeaders[fireteamIndex] is { } fireteam &&
                         fireteam.TryGetValue(squad, out var leader))
                     {
-                        UpdateDirection((uid, tracker), leader, Name(squad));
+                        UpdateDirection((uid, tracker), leader);
                         continue;
                     }
                 }
                 else if (tracker.Mode == SquadLeaderMode && _squadLeaders.TryGetValue(squad, out var squadLeader))
                 {
-                    targetSquadName = Name(squad);
+                    var trackedSquad = squad;
 
                     if (HasComp<SquadLeaderComponent>(uid) &&
                         tracker.Target != null)
                     {
                         if (_squadMemberQuery.TryComp(tracker.Target.Value, out var target) &&
-                            target.Squad is { } targetSquad)
+                            target.Squad is { } selectedSquad)
                         {
-                            targetSquadName = Name(targetSquad);
+                            trackedSquad = selectedSquad;
                         }
                         squadLeader = _transform.GetMapCoordinates(tracker.Target.Value);
                     }
 
-                    UpdateDirection((uid, tracker), squadLeader, targetSquadName);
+                    UpdateDirection((uid, tracker), squadLeader, trackedSquad);
                     continue;
                 }
             }
 
             // If the tracker is tracking an entity, point towards the target.
-            if (tracker.Target != null)
+            if (tracker.Target is { } targetUid)
             {
-                if (_squadMemberQuery.TryComp(tracker.Target, out var targetSquad) && targetSquad.Squad != null)
-                    targetSquadName = Name(targetSquad.Squad.Value);
-
-                UpdateDirection((uid, tracker), _transform.GetMapCoordinates(tracker.Target.Value), targetSquadName);
+                EntityUid? trackedSquad = _squadMemberQuery.TryComp(targetUid, out var target) ? target.Squad : null;
+                UpdateDirection((uid, tracker), _transform.GetMapCoordinates(targetUid), trackedSquad);
                 continue;
             }
 
@@ -722,7 +720,7 @@ public sealed partial class SquadLeaderTrackerSystem : EntitySystem
                         SetTarget((uid, tracker), trackableUid);
 
                         if (tracker.Target != null)
-                            UpdateDirection((uid, tracker), _transform.GetMapCoordinates(tracker.Target.Value), targetSquadName);
+                            UpdateDirection((uid, tracker), _transform.GetMapCoordinates(tracker.Target.Value));
                     }
                     break;
                 }
@@ -734,11 +732,8 @@ public sealed partial class SquadLeaderTrackerSystem : EntitySystem
                 if (originalRole != trackerMode.Job)
                     continue;
 
-                if (_squadMemberQuery.TryComp(tracker.Target, out var targetSquad) && targetSquad.Squad != null)
-                    targetSquadName = Name(targetSquad.Squad.Value);
-
                 tracker.Target = trackableUid;
-                UpdateDirection((uid, tracker), _transform.GetMapCoordinates(tracker.Target.Value), targetSquadName);
+                UpdateDirection((uid, tracker), _transform.GetMapCoordinates(trackableUid));
                 break;
             }
 

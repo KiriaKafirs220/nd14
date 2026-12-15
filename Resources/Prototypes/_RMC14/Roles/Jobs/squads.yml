@@ -23,6 +23,7 @@
     roundStart: true
     color: "#E61919"
     radio: MarineAlpha
+    trackerAlert: SquadTrackerAlpha
     accessLevels:
     - CMAccessAlpha
     minimapBackground:
@@ -38,6 +39,7 @@
     roundStart: true
     color: "#FFC32D"
     radio: MarineBravo
+    trackerAlert: SquadTrackerBravo
     accessLevels:
     - CMAccessBravo
     minimapBackground:
@@ -53,6 +55,7 @@
     roundStart: true
     color: "#C864C8"
     radio: MarineCharlie
+    trackerAlert: SquadTrackerCharlie
     accessLevels:
     - CMAccessCharlie
     minimapBackground:
@@ -68,6 +71,7 @@
     roundStart: true
     color: "#4148C8"
     radio: MarineDelta
+    trackerAlert: SquadTrackerDelta
     accessLevels:
     - CMAccessDelta
     minimapBackground:
@@ -82,6 +86,7 @@
   - type: SquadTeam
     color: "#C47A50"
     radio: MarineFoxtrot
+    trackerAlert: SquadTrackerFoxtrot
     accessLevels:
     - CMAccessAlpha # TODO RMC14 - Remove extra access from squad once this squad has been made into a proper roundstart squad
     - CMAccessBravo
@@ -101,6 +106,7 @@
   - type: SquadTeam
     color: "#67D692"
     radio: MarineEcho
+    trackerAlert: SquadTrackerEcho
     accessLevels:
     - CMAccessAlpha # TODO RMC14 - Remove extra access from squad once this squad has been made into a proper roundstart squad
     - CMAccessBravo
@@ -129,6 +135,7 @@
     - Helmet
     - Armor
     radio: MarineIntel
+    trackerAlert: SquadTrackerIntel
     minimapBackground:
      sprite: /Textures/_RMC14/Interface/map_blips/UNMC/backgrounds.rsi
      state: background_intel
@@ -154,6 +161,7 @@
   components:
   - type: SquadTeam
     color: "#4A2070"
+    trackerAlert: SquadTrackerCBRN
     accessLevels:
     - CMAccessAlpha
     - CMAccessBravo
@@ -586,6 +594,7 @@
   components:
   - type: SquadTeam
     color: "#4148c8"
+    trackerAlert: SquadTrackerSunRiders
     blacklistedSquadArmor:
     - Helmet
     - Armor
