@@ -205,18 +205,7 @@ public sealed partial class CMDistressSignalRuleSystem
         var weights = GetRoleWeights(ev.ProcessedPlayers);
         var (desiredXenos, remainder) = GetRoundstartXenoCount(weights);
         var assignedXenos = (int) weights.XenoWeight;
-        var missingXenos = desiredXenos - assignedXenos;
-        if (missingXenos > 0)
-            _hive.ChangeBurrowedLarva(missingXenos);
-        else if (missingXenos < 0)
-            _hive.ChangeBurrowedLarvaDebt(-missingXenos);
-
-        var hives = EntityQueryEnumerator<HiveComponent>();
-        while (hives.MoveNext(out var hive))
-        {
-            if (hive.LateJoinGainLarva)
-                hive.LateJoinMarines = remainder;
-        }
+        _hive.ApplyRoundstartLarvaBalance(desiredXenos - assignedXenos, remainder);
 
         Log.Info($"Roundstart role weights: {weights.MarineWeight:F2} marines, {weights.SurvivorWeight:F2} survivors, {assignedXenos} of {desiredXenos} xenos assigned.");
     }

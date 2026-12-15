@@ -152,7 +152,7 @@ public sealed partial class RMCStethoscopeSystem : EntitySystem
         }
         return msg;
     }
-       
+
     private float? GetPercentHealth(EntityUid target)
     {
         if (!TryComp<DamageableComponent>(target, out var damageable) ||

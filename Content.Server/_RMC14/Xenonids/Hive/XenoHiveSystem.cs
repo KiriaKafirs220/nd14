@@ -72,6 +72,21 @@ public sealed partial class XenoHiveSystem : SharedXenoHiveSystem
         Subs.CVar(_config, RMCCVars.CMMarinesPerXeno, v => _marinesPerXeno = v, true);
     }
 
+    public void ApplyRoundstartLarvaBalance(int missingXenos, float lateJoinWeight)
+    {
+        if (missingXenos > 0)
+            ChangeBurrowedLarva(missingXenos);
+        else if (missingXenos < 0)
+            ChangeBurrowedLarvaDebt(-missingXenos);
+
+        var hives = EntityQueryEnumerator<HiveComponent>();
+        while (hives.MoveNext(out var hive))
+        {
+            if (hive.LateJoinGainLarva)
+                hive.LateJoinMarines = lateJoinWeight;
+        }
+    }
+
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent ev)
     {
         if (!ev.LateJoin || !HasComp<MarineComponent>(ev.Mob))
