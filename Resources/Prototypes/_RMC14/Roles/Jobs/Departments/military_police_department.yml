@@ -6,7 +6,9 @@
   description: cm-department-MilitaryPolice-description
   color: "#DE3A3A"
   roles:
-  - CMProvostInspector
+# nd edit
+#  - CMProvostInspector
+# nd edit
   - CMChiefMP
   - CMMilitaryWarden
   - CMMilitaryPolice

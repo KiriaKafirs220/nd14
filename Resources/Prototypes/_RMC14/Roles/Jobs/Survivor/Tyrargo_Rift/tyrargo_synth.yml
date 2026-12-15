@@ -13,7 +13,9 @@
   spawnMenuRoleName: UNMC Synthetic (Tyrargo Rift Survivor)
   roleWeight: 0.25
   icon: "RMCJobIconTyrargoSynth"
-  whitelisted: true
+# nd edit
+  whitelisted: false
+# nd edit
   special:
   - !type:AddComponentSpecial
     components:

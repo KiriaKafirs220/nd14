@@ -49,7 +49,9 @@
     path: /Audio/_RMC14/Announcements/ARES/attention_jingle.ogg
   marineAuthorityLevel: 5
   supervisors: rmc-job-supervisors-commander
-  whitelisted: true
+# nd edit
+  whitelisted: false
+# nd edit
   accessGroups:
   - MarineMain
   roleWeight: 0.25

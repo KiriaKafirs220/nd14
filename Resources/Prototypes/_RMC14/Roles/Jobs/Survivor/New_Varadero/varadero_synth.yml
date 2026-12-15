@@ -18,7 +18,9 @@
   roleWeight: 0.25
   icon: "RMCJobIconSurvivorUNMCSynth"
   hasIcon: true
-  whitelisted: true
+# nd edit
+  whitelisted: false
+# nd edit
   special:
   - !type:AddComponentSpecial
     components:

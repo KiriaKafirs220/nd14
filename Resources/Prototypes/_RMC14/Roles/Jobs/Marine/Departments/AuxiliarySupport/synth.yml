@@ -14,7 +14,9 @@
   dummyStartingGear: RMCGearSyntheticEquipped
   icon: "RMCJobIconSynth"
   joinNotifyCrew: true
-  whitelisted: true
+# nd edit
+  whitelisted: false
+# nd edit
   supervisors: rmc-job-supervisors-commander
   accessGroups:
   - ShipMasterAccess

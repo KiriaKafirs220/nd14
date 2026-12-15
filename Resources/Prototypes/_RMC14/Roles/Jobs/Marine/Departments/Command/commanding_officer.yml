@@ -53,7 +53,9 @@
   joinNotifyCrew: true
   marineAuthorityLevel: 15
   supervisors: cm-job-supervisors-marine-high-command
-  whitelisted: true
+# nd edit
+  whitelisted: false
+# nd edit
   accessGroups:
   - ShipMasterAccess
   roleWeight: 0.25
