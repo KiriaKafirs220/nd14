@@ -26,6 +26,10 @@
       behaviors:
       - !type:DoActsBehavior
         acts: [Destruction]
+  - type: MeleeReceivedMultiplier
+    xenoDamage:
+      types:
+        Slash: 100
   - type: XenoPheromoneTower
   - type: XenoPheromones
     pheromonesMultiplier: 4
