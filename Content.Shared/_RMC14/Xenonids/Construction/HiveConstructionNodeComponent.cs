@@ -22,4 +22,7 @@ public sealed partial class HiveConstructionNodeComponent : Component
 
     [DataField, AutoNetworkedField]
     public bool BlockOtherNodes = true;
+
+    [DataField]
+    public bool AllowQueenBoost = true;
 }

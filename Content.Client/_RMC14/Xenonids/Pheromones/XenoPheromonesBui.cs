@@ -46,7 +46,9 @@ public sealed partial class XenoPheromonesBui : BoundUserInterface
         _xenoPheromonesMenu = this.CreateWindow<XenoPheromonesMenu>();
         var parent = _xenoPheromonesMenu.FindControl<RadialContainer>("Main");
 
-        if (EntMan.HasComponent<XenoComponent>(Owner))
+        var isTower = EntMan.HasComponent<XenoPheromoneTowerComponent>(Owner);
+        var isXeno = EntMan.HasComponent<XenoComponent>(Owner);
+        if (isXeno)
         {
             var helpTexture = new TextureRect
             {
@@ -66,7 +68,10 @@ public sealed partial class XenoPheromonesBui : BoundUserInterface
 
             helpButton.AddChild(helpTexture);
             parent.AddChild(helpButton);
+        }
 
+        if (isXeno || isTower)
+        {
             AddPheromonesButton(XenoPheromones.Frenzy, parent, Owner);
             AddPheromonesButton(XenoPheromones.Warding, parent, Owner);
             AddPheromonesButton(XenoPheromones.Recovery, parent, Owner);
@@ -75,7 +80,9 @@ public sealed partial class XenoPheromonesBui : BoundUserInterface
         var vpSize = _displayManager.ScreenSize;
         var pos = _inputManager.MouseScreenPosition.Position / vpSize;
 
-        if (EntMan.TryGetComponent<EyeComponent>(Owner, out var eyeComp) &&
+        if (isTower)
+            pos = _eye.WorldToScreen(_transform.GetMapCoordinates(Owner).Position) / vpSize;
+        else if (EntMan.TryGetComponent<EyeComponent>(Owner, out var eyeComp) &&
             eyeComp.Target != null)
             pos = _eye.WorldToScreen(_transform.GetMapCoordinates((EntityUid)eyeComp.Target).Position) / vpSize;
 
@@ -105,7 +112,9 @@ public sealed partial class XenoPheromonesBui : BoundUserInterface
         {
             StyleClasses = { "RadialMenuButton" },
             SetSize = new Vector2(64, 64),
-            ToolTip = name,
+            ToolTip = EntMan.HasComponent<XenoPheromoneTowerComponent>(owner)
+                ? Loc.GetString($"nd-pheromone-tower-{name}")
+                : name,
         };
 
         button.OnButtonDown += _ => SendPredictedMessage(new XenoPheromonesChosenBuiMsg(pheromone));

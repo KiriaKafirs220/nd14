@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by TornadoTechnology (GitHub), from TTMC14 at https://github.com/ttmc14/ttmc14/commit/73d12e997d9830e5d259e3b6cddf61345646feae",
+  "size": {
+    "x": 7,
+    "y": 7
+  },
+  "states": [
+    {
+      "name": "tower_pheromone_tier_1"
+    }
+  ]
+}

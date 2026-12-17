@@ -1,0 +1,87 @@
+# Adapted from Tornado Tech's TTMC14 pheromone tower (0de69fd16d92386d905f74a78927c86492fbe202).
+# See LICENSE-TTMC14.TXT.
+- type: entity
+  id: HivePheromoneTowerXeno
+  parent: BaseHiveStructure
+  name: pheromone tower
+  description: A resin pillar that releases pheromones. Hive members can touch it to change which pheromones it emits.
+  components:
+  - type: Sprite
+    sprite: _ND/Structures/Xenos/pheromone_tower.rsi
+    layers:
+    - state: frenzy
+      map: [base]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.XenoPheromoneTowerAppearance.Mode:
+        base:
+          Frenzy: { state: frenzy }
+          Recovery: { state: recovery }
+          Warding: { state: warding }
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 400
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [Destruction]
+  - type: XenoPheromoneTower
+  - type: XenoPheromones
+    pheromonesMultiplier: 4
+    pheromonesRange: 14
+  - type: XenoPheromonesObject
+    pheromones: Frenzy
+  - type: PointLight
+    radius: 2
+    energy: 2
+    color: "#FF3B3B"
+  - type: UserInterface
+    interfaces:
+      enum.XenoPheromonesUI.Key:
+        type: XenoPheromonesBui
+  - type: HiveConstructionLimited
+    id: HivePheromoneTowerXeno
+  - type: TacticalMapTracked
+    factions: [RMCXeno]
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/_ND/Interface/map-blips/pheromone_tower.rsi
+      state: tower_pheromone_tier_1
+
+- type: entity
+  id: HivePheromoneTowerXenoConstructionNode
+  parent: BaseHiveStructureNode
+  name: pheromone tower
+  suffix: Construction
+  description: A marker for a pheromone tower. Pour plasma into it to finish construction.
+  components:
+  - type: Sprite
+    color: "#FFFFFFAA"
+    layers:
+    - sprite: _ND/Structures/Xenos/pheromone_tower.rsi
+      state: frenzy
+    - sprite: _RMC14/Interface/xeno_hud.rsi
+      state: xeno_structure_node_indicator
+      scale: 0.8, 0.8
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [Destruction]
+  - type: HiveConstructionNode
+    initialPlasmaCost: 300
+    plasmaCost: 300
+    spawn: HivePheromoneTowerXeno
+    allowQueenBoost: false
+  - type: HiveConstructionRequiresHiveWeeds
+    coreOrClusterOnly: true
+  - type: HiveConstructionLimited
+    id: HivePheromoneTowerXeno
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/_ND/Interface/map-blips/pheromone_tower.rsi
+      state: tower_pheromone_tier_1
+    opacity: 0.4
