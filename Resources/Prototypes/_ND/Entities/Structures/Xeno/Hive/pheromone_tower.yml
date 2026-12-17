@@ -32,7 +32,7 @@
         Slash: 100
   - type: XenoPheromoneTower
   - type: XenoPheromones
-    pheromonesMultiplier: 4
+    pheromonesMultiplier: 3
     pheromonesRange: 14
   - type: XenoPheromonesObject
     pheromones: Frenzy
