@@ -1,0 +1,13 @@
+nd-ui-options-graphics-particle-quality = Particle quality
+nd-ui-options-graphics-particles-off = Off
+nd-ui-options-graphics-particles-low = Low
+nd-ui-options-graphics-particles-medium = Medium
+nd-ui-options-graphics-particles-high = High
+nd-ui-options-graphics-particles-custom = Custom
+nd-ui-options-graphics-particle-density = Particle density
+nd-ui-options-graphics-particle-density-tip = Adjusts burst counts and emission rates. 100% matches High quality.
+nd-ui-options-graphics-particle-limit = Total particle limit
+nd-ui-options-graphics-particle-limit-tip = Maximum number of live particles, including those off screen. Lower this if FPS drops during combat.
+nd-ui-options-graphics-particle-emitter-share = Maximum emitter share
+nd-ui-options-graphics-particle-emitter-share-tip = Limits fire, smoke and trails. Set to 0% to disable emitters. At least 10% remains available for bursts.
+nd-ui-options-graphics-particle-reserve = Emitters can use up to { $emitters } particles, leaving at least { $reserve } for shots and explosions.

@@ -8,6 +8,9 @@
   description: A lighting fixture that is fitted with a bright fluorescent light tube. Looking at it for too long makes your eyes go watery.
   suffix: Always powered, DO NOT MAP
   components:
+  - type: RMCParticleOnBreak
+    effect: RMCParticleLightBreak
+    originOffset: 0, -0.453125
   - type: Transform
     anchored: false
   - type: Physics
@@ -139,6 +142,9 @@
   id: RMCLightFixtureEmpty
   suffix: Empty, DO NOT MAP
   components:
+  - type: RMCParticleOnBreak
+    effect: RMCParticleLightBreak
+    originOffset: 0, -0.453125
   - type: Sprite
     state: empty
   - type: PointLight
@@ -430,6 +436,9 @@
   description: A small lighting fixture that is fitted with a bright fluorescent light bulb. Looking at it for too long makes your eyes go watery.
   suffix: Always powered, DO NOT MAP
   components:
+  - type: RMCParticleOnBreak
+    effect: RMCParticleLightBreak
+    originOffset: 0, -0.359375
   - type: Sprite
     sprite: _RMC14/Structures/Wallmounts/Lighting/light_bulb.rsi
     state: bulb1

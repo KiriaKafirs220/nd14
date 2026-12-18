@@ -1,0 +1,34 @@
+- type: rmcExplosionParticleProfile
+  id: RMCExplosionParticles
+  surfaces:
+    Dust:
+      wave: RMCParticleBlastWave
+      effects:
+      - effect: RMCParticleBlastFlash
+        minRadius: 6
+      - effect: RMCParticleBlastSmallSmoke
+        maxRadius: 5
+      - effect: RMCParticleBlastSmoke
+        minRadius: 6
+      - effect: RMCParticleBlastDust
+        useTileTint: true
+      - effect: RMCParticleBlastTallDust
+        minRadius: 6
+        useTileTint: true
+    Snow:
+      wave: RMCParticleBlastWave
+      effects:
+      - effect: RMCParticleBlastFlash
+        minRadius: 6
+      - effect: RMCParticleBlastSmallSmoke
+        maxRadius: 5
+      - effect: RMCParticleBlastSmoke
+        minRadius: 6
+      - effect: RMCParticleBlastSnow
+    Water:
+      wave: RMCParticleBlastWaterWave
+      effects:
+      - effect: RMCParticleBlastTallWater
+        maxRadius: 5
+      - effect: RMCParticleBlastWater
+        minRadius: 6

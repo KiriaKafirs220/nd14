@@ -1,3 +1,4 @@
+using Content.Shared._RMC14.Weapons.Ordnance.Events;
 using System.Linq;
 using System.Numerics;
 using System.Runtime.InteropServices;
@@ -781,6 +782,9 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem
         };
 
         AddComp(inFlight, inFlightComp, true);
+        var scheduled = new RMCOrdnanceScheduledEvent(inFlight, inFlightComp.Target,
+            inFlightComp.MarkerAt + inFlightComp.MarkerDuration);
+        RaiseLocalEvent(active, ref scheduled);
         QueueDel(active);
     }
 
@@ -2453,6 +2457,9 @@ public abstract partial class SharedDropshipWeaponSystem : EntitySystem
             MarkerDuration = markerDuration,
         };
         AddComp(inFlight, inFlightComp, true);
+        var scheduled = new RMCOrdnanceScheduledEvent(inFlight, inFlightComp.Target,
+            inFlightComp.MarkerAt + inFlightComp.MarkerDuration);
+        RaiseLocalEvent(ammo, ref scheduled);
 
         if (ammo.Comp.DeleteOnEmpty && ammo.Comp.Rounds <= 0)
             QueueDel(ammo);

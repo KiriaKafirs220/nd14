@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using Content.Shared._RMC14.Animations;
 using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.ARES;
@@ -16,6 +16,7 @@ using Content.Shared._RMC14.Mortar;
 using Content.Shared._RMC14.PowerLoader;
 using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.Vehicle;
+using Content.Shared._RMC14.Weapons.Ordnance.Events;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Chat;
 using Content.Shared.Damage;
@@ -53,6 +54,7 @@ public sealed partial class OrbitalCannonSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private PowerLoaderSystem _powerLoader = default!;
+    [Dependency] private readonly IPrototypeManager _prototypes = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private RMCCameraShakeSystem _rmcCameraShake = default!;
     [Dependency] private SharedRMCChatSystem _rmcChat = default!;
@@ -924,6 +926,12 @@ public sealed partial class OrbitalCannonSystem : EntitySystem
 
                 var planetEntCoordinates = _transform.ToCoordinates(planetCoordinates);
                 _audio.PlayPvs(cannon.TravelSound, planetEntCoordinates, AudioParams.Default.WithMaxDistance(75));
+                if (CannonHasWarhead((uid, cannon), out var incomingWarhead))
+                {
+                    var scheduled = new RMCOrdnanceScheduledEvent(uid, planetEntCoordinates,
+                        firing.StartedAt + firing.ImpactDelay);
+                    RaiseLocalEvent(incomingWarhead, ref scheduled);
+                }
 
                 _mortar.PopupWarning(planetCoordinates, firing.FirstWarningRange, "rmc-ob-warning-one", "rmc-ob-warning-above-one", true);
             }
@@ -958,7 +966,8 @@ public sealed partial class OrbitalCannonSystem : EntitySystem
                 }
             }
 
-            if (!firing.Impacted && time > firing.StartedAt + firing.ImpactDelay)
+            var impactAt = firing.StartedAt + firing.ImpactDelay;
+            if (!firing.Impacted && time > impactAt)
             {
                 firing.Impacted = true;
                 cannon.Status = OrbitalCannonStatus.Unloaded;
@@ -1055,9 +1064,10 @@ public sealed partial class OrbitalCannonSystem : EntitySystem
                     if (step.CheckProtectionPer && !_area.CanOrbitalBombard(coordinates, out _))
                         continue;
 
-                    if (step.ExplosionEffect != null)
+                    if (step.ExplosionEffect is { } legacy &&
+                        (step.Type is not { } visualType || !RMCExplosionVisuals.HasParticleProfile(_prototypes, visualType)))
                     {
-                        var effect = Spawn(step.ExplosionEffect.Value, mapCoordinates);
+                        var effect = Spawn(legacy, mapCoordinates);
                         _rmcExplosion.TryDoEffect(effect);
                     }
 

@@ -3,6 +3,8 @@
   parent: RMCBaseMeleeWeapon
   id: CMBaseWeaponGun
   components:
+  - type: RMCParticleOnMuzzle
+    effect: RMCParticleMuzzle
   - type: UsableWhileDevoured
     canUnequip: true
   - type: GunSkilledScatter
@@ -65,6 +67,9 @@
   id: RMCBaseBullet
   categories: [ HideSpawnMenu ]
   components:
+  - type: RMCParticleOnImpact
+    effect: RMCParticleImpactMetal
+    useTargetSurface: true
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Projectiles/bullet_projectiles.rsi
     layers:

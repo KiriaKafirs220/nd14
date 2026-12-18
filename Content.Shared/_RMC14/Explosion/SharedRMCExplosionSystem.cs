@@ -1,3 +1,4 @@
+using Content.Shared.Explosion.Components;
 using Content.Shared._RMC14.Armor;
 using System.Numerics;
 using Content.Shared._RMC14.BlurredVision;
@@ -53,6 +54,8 @@ public abstract partial class SharedRMCExplosionSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private DamageableSystem _damage = default!;
 
+    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+
     private static readonly ProtoId<DamageTypePrototype> StructuralDamage = "Structural";
     private static readonly ProtoId<StatusEffectPrototype> FlashedKey = "Flashed";
     private static readonly ProtoId<StatusEffectPrototype> BlindKey = "Blinded";
@@ -85,6 +88,9 @@ public abstract partial class SharedRMCExplosionSystem : EntitySystem
 
     private void OnExplosionEffectTriggered(Entity<CMExplosionEffectComponent> ent, ref CMExplosiveTriggeredEvent args)
     {
+        if (TryComp<ExplosiveComponent>(ent, out var explosive) && RMCExplosionVisuals.HasParticleProfile(_prototypes, explosive.ExplosionType))
+            return;
+
         DoEffect(ent);
     }
 

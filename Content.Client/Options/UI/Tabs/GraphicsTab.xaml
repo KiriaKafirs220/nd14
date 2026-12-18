@@ -1,4 +1,4 @@
-﻿<tabs:GraphicsTab xmlns="https://spacestation14.io"
+<tabs:GraphicsTab xmlns="https://spacestation14.io"
           xmlns:tabs="clr-namespace:Content.Client.Options.UI.Tabs"
           xmlns:ui="clr-namespace:Content.Client.Options.UI">
     <BoxContainer Orientation="Vertical">
@@ -15,6 +15,18 @@
                 <CheckBox Name="ViewportLowResCheckBox" Text="{Loc 'ui-options-vp-low-res'}" />
                 <CheckBox Name="ParallaxLowQualityCheckBox" Text="{Loc 'ui-options-parallax-low-quality'}" />
                 <CheckBox Name="AmbientOcclusionCheckBox" Text="{Loc 'ui-options-ambient-occlusion'}" />
+
+                <ui:OptionDropDown Name="ParticleQuality" Title="{Loc 'nd-ui-options-graphics-particle-quality'}" />
+                <BoxContainer Name="ParticleSliders" Orientation="Vertical" Margin="0 8 0 0" SeparationOverride="6">
+                    <ui:OptionSlider Name="ParticleDensity" Title="{Loc 'nd-ui-options-graphics-particle-density'}"
+                                     ToolTip="{Loc 'nd-ui-options-graphics-particle-density-tip'}" />
+                    <ui:OptionSlider Name="ParticleLimit" Title="{Loc 'nd-ui-options-graphics-particle-limit'}"
+                                     ToolTip="{Loc 'nd-ui-options-graphics-particle-limit-tip'}" />
+                    <ui:OptionSlider Name="ParticleEmitterShare"
+                                     Title="{Loc 'nd-ui-options-graphics-particle-emitter-share'}"
+                                     ToolTip="{Loc 'nd-ui-options-graphics-particle-emitter-share-tip'}" />
+                    <Label Name="ParticleReserve" />
+                </BoxContainer>
 
                 <!-- Interface -->
                 <Label Text="{Loc 'ui-options-interface-label'}" StyleClasses="LabelKeyText"/>

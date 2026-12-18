@@ -1,0 +1,13 @@
+nd-ui-options-graphics-particle-quality = Качество частиц
+nd-ui-options-graphics-particles-off = Выключено
+nd-ui-options-graphics-particles-low = Низкое
+nd-ui-options-graphics-particles-medium = Среднее
+nd-ui-options-graphics-particles-high = Высокое
+nd-ui-options-graphics-particles-custom = Пользовательское
+nd-ui-options-graphics-particle-density = Плотность частиц
+nd-ui-options-graphics-particle-density-tip = Меняет количество частиц в эффектах и частоту их появления. 100% соответствует высокому качеству.
+nd-ui-options-graphics-particle-limit = Общий лимит частиц
+nd-ui-options-graphics-particle-limit-tip = Максимальное число частиц на экране и за его пределами. Снизьте лимит, если в бою падает FPS.
+nd-ui-options-graphics-particle-emitter-share = Доля лимита для эмиттеров
+nd-ui-options-graphics-particle-emitter-share-tip = Ограничивает огонь, дым и следы. При 0% эмиттеры отключены. Не менее 10% лимита остаётся для разовых эффектов.
+nd-ui-options-graphics-particle-reserve = Эмиттеры занимают до { $emitters } частиц. Для выстрелов и взрывов остаётся минимум { $reserve }.

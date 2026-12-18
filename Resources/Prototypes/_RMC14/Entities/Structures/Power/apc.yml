@@ -5,6 +5,13 @@
   description: A control terminal for the area electrical systems.
   categories: [ HideSpawnMenu ]
   components:
+  - type: RMCParticleOnBreak
+    effect: RMCParticleApcBreak
+    originOffsets:
+      South: -0.015625, -0.390625
+      North: -0.015625, -0.8125
+      East: 0.171875, -0.609375
+      West: -0.171875, -0.609375
   - type: GuideHelp
     guides:
     - RMCGuideRoleCombatTechnician

@@ -3,6 +3,10 @@
   id: RMCBookcase
   name: bookcase
   components:
+  - type: RMCParticleSurface
+    impact: RMCParticleImpactSoft
+    tint: "#b38965"
+    destruction: RMCParticleDebris
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/bookshelf.rsi
     snapCardinals: true

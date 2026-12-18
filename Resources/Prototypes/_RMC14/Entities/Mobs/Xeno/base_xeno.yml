@@ -33,6 +33,10 @@
   abstract: true
   save: false
   components: # TODO RMC14 camera recoil from large explosions? check 13
+  - type: RMCParticleBlood
+    spray: RMCParticleBloodSpray
+    gibMist: RMCParticleGibMist
+    color: "#a9cd42"
   - type: ZombieImmune
   - type: BlockEntityStorage
     whitelist:

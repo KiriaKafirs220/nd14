@@ -28,6 +28,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: RMCParticleOnApproach
+    effect: RMCParticleMortarDescent
+    leadTime: 0.36
   - type: Explosive
     explosionType: RMCMortar
     maxIntensity: 30.1 # max 150 brute, 150 burn
@@ -47,6 +50,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: RMCParticleOnApproach
+    effect: RMCParticleMortarDescent
+    leadTime: 0.36
   - type: Explosive
     explosionType: RMCMortar
     maxIntensity: 0
@@ -103,6 +109,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: RMCParticleOnApproach
+    effect: RMCParticleMortarDescent
+    leadTime: 0.36
   - type: MortarShell
   - type: MortarCameraShell
   - type: ActivateMortarShellOnSpawn
@@ -160,6 +169,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: RMCParticleOnApproach
+    effect: RMCParticleDropshipDescent
+    leadTime: 1
   - type: ActivateDropshipWeaponOnSpawn
   - type: DropshipAmmo
     rounds: 100
@@ -206,6 +218,9 @@
   id: RMCDropshipMissileExplosionWidowmaker
   name: AIM-224B 'Widowmaker' explosion
   components:
+  - type: RMCParticleOnApproach
+    effect: RMCParticleDropshipDescent
+    leadTime: 1
   - type: DropshipAmmo
     travelTime: 3
     explosion:
@@ -218,6 +233,9 @@
   id: RMCDropshipMissileExplosionKeeper
   name: GBU-67 'Keeper II' explosion
   components:
+  - type: RMCParticleOnApproach
+    effect: RMCParticleDropshipDescent
+    leadTime: 1
   - type: DropshipAmmo
     travelTime: 2
     explosion:
@@ -230,6 +248,9 @@
   id: RMCDropshipMissileExplosionNapalm
   name: AGM-99 'Napalm' explosion
   components:
+  - type: RMCParticleOnApproach
+    effect: RMCParticleDropshipDescent
+    leadTime: 1
   - type: DropshipAmmo
     travelTime: 6
     explosion:
@@ -246,6 +267,9 @@
   id: RMCDropshipMissileExplosionHarpoon
   name: AGM-184 'Harpoon II' explosion
   components:
+  - type: RMCParticleOnApproach
+    effect: RMCParticleDropshipDescent
+    leadTime: 1
   - type: DropshipAmmo
     travelTime: 5
     explosion:
@@ -258,6 +282,9 @@
   id: RMCDropshipMissileExplosionThermobaric
   name: BLU-200 'Dragon's Breath' explosion
   components:
+  - type: RMCParticleOnApproach
+    effect: RMCParticleDropshipDescent
+    leadTime: 1
   - type: DropshipAmmo
     travelTime: 5
     implosion:
@@ -277,6 +304,9 @@
   id: RMCDropshipMissileExplosionBanshee
   name: AGM-227 'Banshee' explosion
   components:
+  - type: RMCParticleOnApproach
+    effect: RMCParticleDropshipDescent
+    leadTime: 1
   - type: DropshipAmmo
     travelTime: 6
     explosion:
@@ -311,6 +341,9 @@
   id: RMCDropshipMiniRocketExplosionMiniMike
   name: AGR-59 'Mini-Mike' explosion
   components:
+  - type: RMCParticleOnApproach
+    effect: RMCParticleDropshipDescent
+    leadTime: 1
   - type: DropshipAmmo
     explosion:
       total: 736
@@ -325,6 +358,9 @@
   id: RMCDropshipMiniRocketExplosionMiniMikeIncindiary
   name: AGR-59-I 'Mini-Mike' explosion
   components:
+  - type: RMCParticleOnApproach
+    effect: RMCParticleDropshipDescent
+    leadTime: 1
   - type: DropshipAmmo
     fire:
       type: RMCTileFireMiniMike

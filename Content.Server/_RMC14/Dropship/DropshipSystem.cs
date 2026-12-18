@@ -1,3 +1,4 @@
+using Content.Shared._RMC14.Shuttles.Landing.Events;
 using System.Linq;
 using System.Numerics;
 using Content.Server._RMC14.GameStates;
@@ -406,6 +407,8 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
         destination.Comp.ArrivalSoundEntity = null;
         Dirty(destination);
 
+        var approach = new DropshipDestinationApproachEvent(false);
+        RaiseLocalEvent(destination, ref approach);
         ToggleLandingLights(destination, false);
     }
 
@@ -418,7 +421,11 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
             return;
 
         if (ftl.State is not FTLState.Arriving)
+        {
+            var stopped = new DropshipDestinationApproachEvent(false);
+            RaiseLocalEvent(ent, ref stopped);
             return;
+        }
 
         if (TryComp<DropshipComponent>(ent.Comp.Ship, out var dropship) &&
             ftl.State == FTLState.Arriving &&
@@ -430,6 +437,9 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                 ent.Comp.ArrivalSoundEntity = audio.Value.Entity;
                 Dirty(ent);
             }
+
+            var approaching = new DropshipDestinationApproachEvent(true);
+            RaiseLocalEvent(ent, ref approaching);
         }
 
         ToggleLandingLights(ent, true);
