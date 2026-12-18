@@ -896,10 +896,8 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
         if (!_prototype.TryIndex(args.StructureId, out var prototype))
             return;
 
-        var hasBoost = _queenBoostQuery.HasComp(xeno.Owner);
-
         if (prototype.TryComp(out HiveConstructionNodeComponent? node, _compFactory) &&
-            !hasBoost &&
+            !(node.AllowQueenBoost && _queenBoostQuery.HasComp(xeno.Owner)) &&
             !_xenoPlasma.TryRemovePlasmaPopup((xeno, plasma), node.InitialPlasmaCost))
         {
             return;
@@ -944,7 +942,8 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
         if (args.Cancelled || args.Handled || args.Target is not { } target)
             return;
 
-        if (!TryComp(target, out HiveConstructionNodeComponent? node) ||
+        if (EntityManager.IsQueuedForDeletion(target) ||
+            !TryComp(target, out HiveConstructionNodeComponent? node) ||
             !TryComp(target, out TransformComponent? transform) ||
             !TryComp(xeno, out XenoPlasmaComponent? plasma))
         {
@@ -954,7 +953,7 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
         if (!InRangePopup(args.User, transform.Coordinates, xeno.Comp.Range.Float()))
             return;
 
-        var hasBoost = _queenBoostQuery.HasComp(xeno.Owner);
+        var hasBoost = node.AllowQueenBoost && _queenBoostQuery.HasComp(xeno.Owner);
         var plasmaLeft = node.PlasmaCost - node.PlasmaStored;
 
         if (hasBoost)
@@ -996,10 +995,11 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
             return;
         }
 
-        if (HasComp<HiveConstructionRequiresHiveWeedsComponent>(target) && !_xenoWeeds.IsOnHiveWeeds((gridId, grid), target.ToCoordinates()))
+        if (TryComp(target, out HiveConstructionRequiresHiveWeedsComponent? weedsRequirement) &&
+            !MeetsHiveWeedsRequirement((gridId, grid), target.ToCoordinates(), weedsRequirement))
         {
             _popup.PopupClient(
-                Loc.GetString("rmc-xeno-construction-requires-hive-weeds", ("choice", target)),
+                Loc.GetString(HiveWeedsRequirementMessage(weedsRequirement), ("choice", target)),
                 target,
                 args.User);
             return;
@@ -1749,10 +1749,11 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
                 }
             }
 
-            if (choiceProto.HasComponent<HiveConstructionRequiresHiveWeedsComponent>(_compFactory) && !_xenoWeeds.IsOnHiveWeeds((gridId, grid), target))
+            if (choiceProto.TryComp(out HiveConstructionRequiresHiveWeedsComponent? weedsRequirement, _compFactory) &&
+                !MeetsHiveWeedsRequirement((gridId, grid), target, weedsRequirement))
             {
                 if (_net.IsServer && popup)
-                    _popup.PopupEntity(Loc.GetString("rmc-xeno-construction-requires-hive-weeds", ("choice", choiceProto.Name)), xeno, xeno, PopupType.MediumCaution);
+                    _popup.PopupEntity(Loc.GetString(HiveWeedsRequirementMessage(weedsRequirement), ("choice", choiceProto.Name)), xeno, xeno, PopupType.MediumCaution);
 
                 return false;
             }
@@ -1792,6 +1793,20 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
         return true;
     }
 
+    private bool MeetsHiveWeedsRequirement(Entity<MapGridComponent> grid, EntityCoordinates target, HiveConstructionRequiresHiveWeedsComponent requirement)
+    {
+        return requirement.CoreOrClusterOnly
+            ? _xenoWeeds.IsOnCoreOrClusterWeeds(grid, target)
+            : _xenoWeeds.IsOnHiveWeeds(grid, target);
+    }
+
+    private static string HiveWeedsRequirementMessage(HiveConstructionRequiresHiveWeedsComponent requirement)
+    {
+        return requirement.CoreOrClusterOnly
+            ? "nd-pheromone-tower-requires-core-or-cluster-weeds"
+            : "rmc-xeno-construction-requires-hive-weeds";
+    }
+
     private bool CanPlaceLimitedHiveStructure(EntityUid hiveMember, HiveConstructionLimitedComponent comp, [NotNullWhen(true)] out int? limit, [NotNullWhen(true)] out int? curCount)
     {
         limit = null;
@@ -1807,9 +1822,9 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
 
         curCount = 0;
         var limitedConstructs = EntityQueryEnumerator<HiveConstructionLimitedComponent, HiveMemberComponent>();
-        while (limitedConstructs.MoveNext(out var otherUnique, out _))
+        while (limitedConstructs.MoveNext(out var uid, out var otherUnique, out var member))
         {
-            if (otherUnique.Id == id)
+            if (otherUnique.Id == id && _hive.GetHive((uid, member)) == hive)
                 curCount++;
         }
 

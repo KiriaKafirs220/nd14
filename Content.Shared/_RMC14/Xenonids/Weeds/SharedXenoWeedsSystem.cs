@@ -6,12 +6,14 @@ using Content.Shared._RMC14.Entrenching;
 using Content.Shared._RMC14.Map;
 using Content.Shared._RMC14.Power;
 using Content.Shared._RMC14.Xenonids.Announce;
+using Content.Shared._RMC14.Xenonids.Construction;
 using Content.Shared._RMC14.Xenonids.Construction.FloorResin;
 using Content.Shared._RMC14.Xenonids.Construction.ResinHole;
 using Content.Shared._RMC14.Xenonids.Construction.Tunnel;
 using Content.Shared._RMC14.Xenonids.Designer;
 using Content.Shared._RMC14.Xenonids.Egg;
 using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared._RMC14.Xenonids.ManageHive.Boons;
 using Content.Shared._RMC14.Xenonids.Rest;
 using Content.Shared.Climbing.Components;
 using Content.Shared.Coordinates;
@@ -447,6 +449,15 @@ public abstract partial class SharedXenoWeedsSystem : EntitySystem
         // For the purposes of this function, those structures are hive weed sources.
         return _prototype.TryIndex(weedComp.Spawns, out var spawns) &&
                spawns.HasComponent<HiveWeedsComponent>();
+    }
+
+    public bool IsOnCoreOrClusterWeeds(Entity<MapGridComponent> grid, EntityCoordinates coordinates)
+    {
+        if (GetWeedsOnFloor(grid, coordinates) is not { } weeds)
+            return false;
+
+        var source = weeds.Comp.IsSource ? weeds.Owner : weeds.Comp.Source;
+        return HasComp<HiveCoreComponent>(source) || HasComp<HiveClusterComponent>(source);
     }
 
     public bool IsOnWeeds(Entity<MapGridComponent> grid, EntityCoordinates coordinates, bool sourceOnly = false)

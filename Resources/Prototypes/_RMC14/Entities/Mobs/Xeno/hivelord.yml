@@ -151,6 +151,7 @@
     - HiveEggMorpherXenoConstructionNode
     - HiveClusterXenoConstructionNode
     - HiveRecoveryNodeXenoConstructionNode
+    - HivePheromoneTowerXenoConstructionNode
     - HivePlasmaTreeXenoConstructionNode
     canUpgrade: true
   - type: XenoPlasma
@@ -210,6 +211,7 @@
     - HiveEggMorpherXenoConstructionNode
     - HiveClusterXenoConstructionNode
     - HiveRecoveryNodeXenoConstructionNode
+    - HivePheromoneTowerXenoConstructionNode
     - HivePlasmaTreeXenoConstructionNode
   - type: XenoPlasma
     plasma: 800
@@ -299,6 +301,7 @@
     - HiveEggMorpherXenoConstructionNode
     - HiveClusterXenoConstructionNode
     - HiveRecoveryNodeXenoConstructionNode
+    - HivePheromoneTowerXenoConstructionNode
     - HivePlasmaTreeXenoConstructionNode
   - type: XenoPlasma
     plasma: 700
