@@ -4,6 +4,8 @@
   id: CMFlare
   description: A red Marine issued flare. There are instructions on the side, it reads 'pull cord, make light'.
   components:
+  - type: RMCParticleOnIgnition
+    effect: RMCParticleFlare
   - type: Fixtures
     fixtures:
       fix1:

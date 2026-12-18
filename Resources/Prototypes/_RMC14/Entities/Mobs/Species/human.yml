@@ -5,6 +5,10 @@
   name: Urist C.M. McHands
   suffix: RMC14
   components:
+  - type: RMCParticleBlood
+    spray: RMCParticleBloodSpray
+    gibMist: RMCParticleGibMist
+    color: "#b33139"
   - type: Vocal
     sounds:
       Male: RMCMaleHuman

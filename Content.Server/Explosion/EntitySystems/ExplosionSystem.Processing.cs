@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared._RMC14.Explosion;
+using Content.Shared._RMC14.Explosion;
 using Content.Shared.CCVar;
 using Content.Shared.Damage;
 using Content.Shared.Database;
@@ -977,6 +978,7 @@ public sealed class QueuedExplosion(ExplosionPrototype proto)
     public int MaxTileBreak;
     public bool CanCreateVacuum;
     public EntityUid? Cause; // The entity that exploded, for logging purposes.
+    public RMCExplosionDirectionalVisual? DirectionalVisual;
     public Vector2? ThrowDirection; // RMC14
     public EntityUid? User; // RMC14
 }

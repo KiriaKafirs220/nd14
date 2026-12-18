@@ -801,6 +801,10 @@
   name: wood wall
   description: A wooden wall used to separate rooms.
   components:
+  - type: RMCParticleSurface
+    impact: RMCParticleImpactSoft
+    tint: "#b48856"
+    destruction: RMCParticleDebris
   - type: Sprite
     sprite: _RMC14/Structures/Walls/wood.rsi
   - type: Icon

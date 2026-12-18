@@ -239,6 +239,10 @@
   id: WeaponLaserCarbine
   description: Favoured by Nanotrasen Security for being cheap and easy to use.
   components:
+  - type: RMCParticleOnLaser
+    muzzle: RMCParticleLaserMuzzle
+    impact: RMCParticleLaserImpact
+    tint: "#ff6450"
   - type: StaticPrice
     price: 420
   - type: HitscanBatteryAmmoProvider

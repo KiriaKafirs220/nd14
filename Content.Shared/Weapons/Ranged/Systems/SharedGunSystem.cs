@@ -1,3 +1,5 @@
+using Content.Shared._RMC14.Weapons.Range.Effects;
+using Content.Shared._RMC14.Weapons.Range.Effects.Events;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
@@ -753,7 +755,7 @@ public abstract partial class SharedGunSystem : EntitySystem
                             var hit = result.HitEntity;
                             lastHit = hit;
 
-                            FireEffects(fromEffect, result.Distance, dir.Normalized().ToAngle(), hitscan, hit);
+                            FireEffects(gunUid, fromEffect, result.Distance, dir.Normalized().ToAngle(), hitscan, hit);
 
                             var ev = new HitScanReflectAttemptEvent(user, gunUid, hitscan.Reflective, dir, false);
                             RaiseLocalEvent(hit, ref ev);
@@ -808,7 +810,7 @@ public abstract partial class SharedGunSystem : EntitySystem
                     }
                     else
                     {
-                        FireEffects(fromEffect, hitscan.MaxLength, dir.ToAngle(), hitscan);
+                        FireEffects(gunUid, fromEffect, hitscan.MaxLength, dir.ToAngle(), hitscan);
                     }
 
                     Audio.PlayPredicted(gun.SoundGunshotModified, gunUid, user);
@@ -913,8 +915,18 @@ public abstract partial class SharedGunSystem : EntitySystem
 
     #region Hitscan effects
 
-    private void FireEffects(EntityCoordinates fromCoordinates, float distance, Angle mapDirection, HitscanPrototype hitscan, EntityUid? hitEntity = null)
+    private void FireEffects(EntityUid gun, EntityCoordinates fromCoordinates, float distance, Angle mapDirection,
+        HitscanPrototype hitscan, EntityUid? hitEntity = null)
     {
+        if (_netManager.IsServer && HasComp<RMCParticleOnLaserComponent>(gun))
+        {
+            var origin = TransformSystem.ToMapCoordinates(fromCoordinates);
+            var direction = mapDirection.ToVec();
+            var end = origin.Offset(direction * distance);
+            var fired = new RMCLaserFiredEvent(origin, end, direction, hitEntity.HasValue);
+            RaiseLocalEvent(gun, ref fired);
+        }
+
         // Lord
         // Forgive me for the shitcode I am about to do
         // Effects tempt me not

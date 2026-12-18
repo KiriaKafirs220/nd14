@@ -1,4 +1,5 @@
-﻿using Content.Server.Light.EntitySystems;
+using Content.Shared.Light;
+using Content.Server.Light.EntitySystems;
 using Content.Shared.Light.Components;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Server.Audio;
@@ -25,5 +26,7 @@ public sealed partial class RMCLightBulbSystem : EntitySystem
 
         _lightBulb.SetState(ent, LightBulbState.Broken, lightBulb);
         _audio.PlayPvs(ent.Comp.Sound, ent);
+        var broken = new FixtureLightBrokenEvent(lightBulb.Color);
+        RaiseLocalEvent(ent, ref broken);
     }
 }

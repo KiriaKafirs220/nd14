@@ -95,6 +95,8 @@
   parent: Vapor
   categories: [ HideSpawnMenu ]
   components:
+  - type: RMCParticleEmitter
+    effect: RMCParticleExtinguisherSpray
   - type: Fixtures
     fixtures:
       fix1:

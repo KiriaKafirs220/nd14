@@ -1,3 +1,4 @@
+using Content.Shared._RMC14.Weapons.Ordnance.Events;
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared._RMC14.Atmos;
@@ -339,6 +340,12 @@ public abstract partial class SharedRMCFlamerSystem : EntitySystem
 
         if (_net.IsClient)
             return;
+
+        var origin = _transform.ToMapCoordinates(fromCoordinates);
+        var target = _transform.ToMapCoordinates(toCoordinates);
+        var direction = (target.Position - origin.Position).ToWorldAngle();
+        var discharged = new RMCWeaponDischargedEvent(origin, direction);
+        RaiseLocalEvent(flamer, ref discharged);
 
         var chain = Spawn();
         var chainComp = EnsureComp<RMCFlamerChainComponent>(chain);

@@ -1,0 +1,8 @@
+- type: entity
+  id: RMCEffectDropshipLaserImpact
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RMCParticleEmitter
+    effect: RMCParticleDropshipLaserImpact
+  - type: TimedDespawn
+    lifetime: 1

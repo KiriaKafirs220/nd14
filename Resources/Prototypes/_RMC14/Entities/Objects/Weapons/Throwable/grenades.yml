@@ -400,6 +400,9 @@
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Grenades/molotov.rsi
+  - type: RMCParticleOnImpact
+    trail: RMCParticleMolotovTrail
+    trailRequiresPrimed: true
   - type: OnUseTimerTrigger
     examinable: false
   - type: RandomTimerTrigger

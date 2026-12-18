@@ -5,6 +5,7 @@ using Content.Server.Atmos.Components;
 using Content.Server.NodeContainer.EntitySystems;
 using Content.Server.NPC.Pathfinding;
 using Content.Shared._RMC14.Explosion;
+using Content.Shared._RMC14.Explosion;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Camera;
 using Content.Shared.CCVar;
@@ -353,9 +354,14 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
 
                 // they are close enough to combine so just add total intensity and prevent queuing another one
                 queued.TotalIntensity += totalIntensity;
+                queued.DirectionalVisual = null;
                 return;
             }
         }
+
+        var visuals = new RMCExplosionVisualPreparingEvent();
+        if (type.ParticleProfile.HasValue && cause is { } source && !TerminatingOrDeleted(source))
+            RaiseLocalEvent(source, ref visuals);
 
         var boom = new QueuedExplosion(type)
         {
@@ -367,6 +373,7 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             MaxTileBreak = maxTileBreak,
             CanCreateVacuum = canCreateVacuum,
             Cause = cause,
+            DirectionalVisual = visuals.Directional,
             ThrowDirection = normalizedThrowDirection,
             User = user
         };
@@ -392,7 +399,14 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
 
         var (area, iterationIntensity, spaceData, gridData, spaceMatrix) = results.Value;
 
-        var visualEnt = CreateExplosionVisualEntity(pos, queued.Proto.ID, spaceMatrix, spaceData, gridData.Values, iterationIntensity);
+        var visualEnt = CreateExplosionVisualEntity(
+            pos,
+            queued.Proto,
+            spaceMatrix,
+            spaceData,
+            gridData.Values,
+            iterationIntensity,
+            queued.DirectionalVisual);
 
         // camera shake
         CameraShake(iterationIntensity.Count * 4f, pos, queued.TotalIntensity);

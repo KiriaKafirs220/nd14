@@ -97,6 +97,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: RMCParticleOnApproach
+    effect: RMCParticleOrbitalDescent
+    leadTime: 0.36
   - type: Transform
   - type: CollisionWake
   - type: Physics

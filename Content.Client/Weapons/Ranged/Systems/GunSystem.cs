@@ -1,3 +1,5 @@
+using Content.Shared._RMC14.Weapons.Range.Effects;
+using Content.Shared._RMC14.Weapons.Range.Effects.Events;
 using System.Linq;
 using System.Numerics;
 using Content.Client._RMC14.ItemPickup;
@@ -411,7 +413,8 @@ public sealed partial class GunSystem : SharedGunSystem
         TransformSystem.SetWorldRotationNoLerp(ent, message.Angle);
 
         // RMC14
-        if (_vehicleTurretMuzzleOffset.TryGetGunPose(gunUid, null, out var origin, out var rotation))
+        var tracksVehicleMuzzle = _vehicleTurretMuzzleOffset.TryGetGunPose(gunUid, null, out var origin, out var rotation);
+        if (tracksVehicleMuzzle)
         {
             var renderedMap = TransformSystem.ToMapCoordinates(origin);
             var effectXform = Transform(ent);
@@ -460,7 +463,27 @@ public sealed partial class GunSystem : SharedGunSystem
             }
         };
 
-        _animPlayer.Play(ent, anim, "muzzle-flash");
+        var showSprite = true;
+        if (HasComp<RMCParticleOnMuzzleComponent>(gunUid))
+        {
+            var position = TransformSystem.GetMapCoordinates(ent);
+            if (!tracksVehicleMuzzle &&
+                TryComp(tracked, out TransformComponent? shooter))
+            {
+                var muzzle = TransformSystem.GetWorldPosition(shooter) + message.Angle.RotateVec(offset) +
+                    TransformSystem.GetWorldRotation(shooter).RotateVec(originOffset);
+                position = new MapCoordinates(muzzle, shooter.MapID);
+            }
+
+            var flash = new GunMuzzleFlashRenderEvent(position, message.Angle.ToVec().ToWorldAngle());
+            RaiseLocalEvent(gunUid, ref flash);
+            showSprite = !flash.Handled;
+        }
+
+        if (showSprite)
+            _animPlayer.Play(ent, anim, "muzzle-flash");
+        else
+            _sprite.SetVisible(ent, false);
         // RMC14
         if (!TryComp(ent, out PointLightComponent? light))
         {

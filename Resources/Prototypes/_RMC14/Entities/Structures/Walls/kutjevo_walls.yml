@@ -4,6 +4,10 @@
   name: rock wall
   description: Tall sandy rocks. Imposing. Impressive. Attention grabbing.
   components:
+  - type: RMCParticleSurface
+    impact: RMCParticleImpactRock
+    tint: "#bd9679"
+    destruction: RMCParticleDebris
   - type: Sprite
     sprite: _RMC14/Structures/Walls/kutjevo_rock.rsi
     state: rock

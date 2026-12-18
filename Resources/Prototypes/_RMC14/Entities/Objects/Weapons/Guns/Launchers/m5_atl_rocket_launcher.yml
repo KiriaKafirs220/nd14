@@ -3,6 +3,8 @@
   id: RMCBaseWeaponLauncher
   abstract: true
   components:
+  - type: RMCParticleOnMuzzle
+    effect: RMCParticleRocketLaunch
   - type: GuideHelp
     guides:
     - RMCGuideRoleSpecDemo
@@ -136,6 +138,8 @@
   categories: [ HideSpawnMenu ]
   description: Uh oh.
   components:
+  - type: RMCParticleEmitter
+    effect: RMCParticleRocketTrail
   - type: TriggerOnFixedDistanceStop
     delay: 0
   - type: Physics

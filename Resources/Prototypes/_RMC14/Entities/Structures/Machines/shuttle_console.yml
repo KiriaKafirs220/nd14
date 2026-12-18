@@ -370,6 +370,8 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: RMCDropshipLandingParticles
+    effect: RMCParticleLandingDust
   - type: Sprite
     state: green
   - type: FTLBeacon
