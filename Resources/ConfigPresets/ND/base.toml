@@ -62,11 +62,11 @@ tags = "lang:ru,rp:low,region:eu_e"
 flavor_text = true
 
 [infolinks]
-bug_report = "https://discord.gg/H7xCkpSDjd"
-discord = "https://discord.gg/H7xCkpSDjd"
+bug_report = "https://discord.gg/7rTYtZnnMg"
+discord = "https://discord.gg/7rTYtZnnMg"
 github = "https://github.com/ttmc14/nd14"
 patreon = "https://boosty.to/tornado_tech"
-wiki = "https://discord.gg/H7xCkpSDjd"
+wiki = "https://discord.gg/7rTYtZnnMg"
 
 [net]
 tickrate = 25
