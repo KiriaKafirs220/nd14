@@ -99,6 +99,7 @@
     - HiveEggMorpherXenoConstructionNode
     - HiveClusterXenoConstructionNode
     - HiveRecoveryNodeXenoConstructionNode
+    - HivePheromoneTowerXenoConstructionNode
     - HivePlasmaTreeXenoConstructionNode
 # ND
 #  - type: XenoDevour

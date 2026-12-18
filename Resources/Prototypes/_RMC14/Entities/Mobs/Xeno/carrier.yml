@@ -39,6 +39,7 @@
     - HiveEggMorpherXenoConstructionNode
     - HiveClusterXenoConstructionNode
     - HiveRecoveryNodeXenoConstructionNode
+    - HivePheromoneTowerXenoConstructionNode
     - HivePlasmaTreeXenoConstructionNode
   - type: XenoPheromones
     pheromonesMultiplier: 2

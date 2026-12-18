@@ -5,6 +5,7 @@ using Content.Shared._RMC14.Damage;
 using Content.Shared._RMC14.Input;
 using Content.Shared._RMC14.Pulling;
 using Content.Shared._RMC14.Xenonids.CriticalGrace;
+using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared._RMC14.Xenonids.Plasma;
 using Content.Shared._RMC14.Xenonids.Stab;
 using Content.Shared._RMC14.Xenonids.Weeds;
@@ -13,6 +14,7 @@ using Content.Shared.Actions;
 using Content.Shared.Coordinates;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
+using Content.Shared.Interaction;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -35,12 +37,15 @@ public abstract partial class SharedXenoPheromonesSystem : EntitySystem
 {
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private EntityLookupSystem _entityLookup = default!;
+    [Dependency] private SharedXenoHiveSystem _hive = default!;
     [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private MobThresholdSystem _mobThreshold = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedPointLightSystem _pointLight = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IParallelManager _parallel = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
@@ -72,6 +77,8 @@ public abstract partial class SharedXenoPheromonesSystem : EntitySystem
 
         SubscribeLocalEvent<XenoPheromonesComponent, XenoPheromonesActionEvent>(OnXenoPheromonesAction);
         SubscribeLocalEvent<XenoPheromonesComponent, PlayerDetachedEvent>(OnXenoPheromonesDetached);
+        SubscribeLocalEvent<XenoPheromoneTowerComponent, MapInitEvent>(OnTowerMapInit);
+        SubscribeLocalEvent<XenoPheromoneTowerComponent, InteractHandEvent>(OnTowerInteract);
 
         SubscribeLocalEvent<XenoWardingPheromonesComponent, UpdateMobStateEvent>(OnWardingUpdateMobState,
             after: [typeof(MobThresholdSystem)]);
@@ -132,7 +139,56 @@ public abstract partial class SharedXenoPheromonesSystem : EntitySystem
         if (!Enum.IsDefined(args.Pheromones))
             return;
 
+        if (HasComp<XenoPheromoneTowerComponent>(xeno))
+        {
+            if (_net.IsServer && CanControlTower(xeno, args.Actor) &&
+                TryComp(xeno, out XenoPheromonesObjectComponent? emitter))
+            {
+                SetTowerPheromones((xeno, emitter), args.Pheromones);
+                _ui.CloseUi(xeno.Owner, XenoPheromonesUI.Key, args.Actor);
+            }
+
+            return;
+        }
+
         TryActivatePheromones(xeno, args.Pheromones);
+    }
+
+    private void OnTowerMapInit(Entity<XenoPheromoneTowerComponent> tower, ref MapInitEvent args)
+    {
+        if (_net.IsServer && TryComp(tower, out XenoPheromonesObjectComponent? emitter))
+            SetTowerPheromones((tower, emitter), emitter.Pheromones);
+    }
+
+    private void OnTowerInteract(Entity<XenoPheromoneTowerComponent> tower, ref InteractHandEvent args)
+    {
+        if (args.Handled || !CanControlTower(tower, args.User))
+            return;
+
+        args.Handled = true;
+        _ui.TryOpenUi(tower.Owner, XenoPheromonesUI.Key, args.User);
+    }
+
+    private bool CanControlTower(EntityUid tower, EntityUid user)
+    {
+        return HasComp<XenoComponent>(user) && _hive.FromSameHive(tower, user);
+    }
+
+    private void SetTowerPheromones(Entity<XenoPheromonesObjectComponent> tower, XenoPheromones pheromones)
+    {
+        tower.Comp.Pheromones = pheromones;
+        Dirty(tower);
+        TryActivatePheromonesObject(tower.AsNullable());
+
+        var color = pheromones switch
+        {
+            XenoPheromones.Recovery => Color.FromHex("#6496FA"),
+            XenoPheromones.Warding => Color.FromHex("#64C864"),
+            _ => Color.FromHex("#FF3B3B"),
+        };
+
+        _pointLight.SetColor(tower, color);
+        _appearance.SetData(tower, XenoPheromoneTowerAppearance.Mode, pheromones);
     }
 
     private void OnPheromonesKeybind(ICommonSession? session, XenoPheromones pheromones)
