@@ -4,16 +4,18 @@
   name: cm-job-name-survivor
   description: rmc-job-description-survivor-civilian
   playTimeTracker: CMJobSurvivor
-  requirements:
-  - !type:DepartmentTimeRequirement
-    department: CMSquad
-    time: 18000 # 5 hours
-  - !type:RoleTimeRequirement
-    role: CMJobCombatTech
-    time: 18000 # 5 hours
-  - !type:RoleTimeRequirement
-    role: CMJobHospitalCorpsman
-    time: 18000 # 5 hours
+# ND edit
+#  requirements:
+#  - !type:DepartmentTimeRequirement
+#    department: CMSquad
+#    time: 18000 # 5 hours
+#  - !type:RoleTimeRequirement
+#    role: CMJobCombatTech
+#    time: 18000 # 5 hours
+#  - !type:RoleTimeRequirement
+#    role: CMJobHospitalCorpsman
+#    time: 18000 # 5 hours
+# ND end edit
   ranks:
     RMCRankCivilian: []
   startingGear: RMCGearSurvivorBaseNoBackpack

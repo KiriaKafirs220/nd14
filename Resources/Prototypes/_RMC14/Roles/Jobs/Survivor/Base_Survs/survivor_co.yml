@@ -4,6 +4,12 @@
   name: rmc-job-name-survivor-co
   description: rmc-job-description-survivor-co
   playTimeTracker: RMCJobSurvivorCO
+# ND edit
+  requirements:
+  - !type:DepartmentTimeRequirement
+    department: CMSurvivor
+    time: 180000 # 50 hours
+# ND end edit
   icon: "RMCJobIconGenericColonistCO"
   startingGear: CMGearCommandingOfficer
   joinNotifyCrew: false
