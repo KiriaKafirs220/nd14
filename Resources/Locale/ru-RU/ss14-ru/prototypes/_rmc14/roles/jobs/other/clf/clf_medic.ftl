@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidCLFMedic = роль призрака: медик КФО
+ent-RMCRandomHumanoidCLFMedic = роль призрака: медик КОФ
     .suffix = Спавнер, Игрок
     .desc = { "" }

@@ -1,7 +1,7 @@
 ent-RMCMapInsertHybrisaBase = { ent-RMCMapInsertBase }
     .suffix = Вставка Гибриса
     .desc = { ent-RMCMapInsertBase.desc }
-ent-RMCMapInsertHybrisaCLFSpaceport = Космопорт КФО
+ent-RMCMapInsertHybrisaCLFSpaceport = Космопорт КОФ
     .suffix = Вставка Гибриса
     .desc = { ent-RMCMapInsertHybrisaBase.desc }
 ent-RMCMapInsertHybrisaTSEAirbase = Авиабаза Империи Миртана

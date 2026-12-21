@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidCLFCellCommander = Роль Командир Ячейки КФО
+ent-RMCRandomHumanoidCLFCellCommander = Роль Командир Ячейки КОФ
     .suffix = Роль
     .desc = { "" }

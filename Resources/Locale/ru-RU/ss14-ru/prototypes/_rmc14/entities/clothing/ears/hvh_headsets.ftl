@@ -1,4 +1,4 @@
-ent-RMCHeadsetHvHWeYaPMC = гарнитура Vitezstvi
+ent-RMCHeadsetHvHWeYaPMC = гарнитура Вейланд-Ютани
     .desc = Специальная гарнитура, используемая персоналом компании.
     .suffix = Vi, ЧВК, HvH
 ent-RMCHeadsetHvHWeYaPMCMedic = гарнитура ЧВК (МЕД)

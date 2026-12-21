@@ -1,3 +1,3 @@
-ent-RMCSpawnerPMCLeader = спавнер: лидер ЧВК Vitezstvi
+ent-RMCSpawnerPMCLeader = спавнер: лидер ЧВК Вейланд-Ютани
     .suffix = Спавнер
     .desc = { ent-MarkerBase.desc }

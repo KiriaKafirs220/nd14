@@ -1,3 +1,3 @@
-ent-RMCSpawnPointCLFDoctorPVE = точка спавна доктора КФО
+ent-RMCSpawnPointCLFDoctorPVE = точка спавна доктора КОФ
     .suffix = PVE
     .desc = { ent-CMSpawnPointJobBase.desc }
