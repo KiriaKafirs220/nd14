@@ -10,25 +10,25 @@ rmc-trait-spanish-accent-desc = Вы прибыли из космической 
 rmc-trait-scottish-accent-name = Шотландский акцент
 rmc-trait-scottish-accent-desc = Для тех, кто родом из горного клана.
 
-rmc-trait-spanish-language-name = Транслит Великой Империи Нотда
+rmc-trait-spanish-language-name = Испанский язык
 rmc-trait-spanish-language-desc = Вы можете свободно говорить на этом языке.
 
-rmc-trait-french-language-name = Транслит Ноократии Эранта
+rmc-trait-french-language-name = Французкий язык
 rmc-trait-french-language-desc = Вы можете свободно говорить на этом языке.
 
-rmc-trait-japanese-language-name = Миртанийский
+rmc-trait-japanese-language-name = Японский язык
 rmc-trait-japanese-language-desc = Вы можете свободно говорить на этом языке.
 
-rmc-trait-chinese-language-name = Советский транслит
+rmc-trait-chinese-language-name = Китайский язык
 rmc-trait-chinese-language-desc = Вы можете свободно говорить на этом языке.
 
-rmc-trait-russian-language-name = Транслит СНК
+rmc-trait-russian-language-name = Русский язык
 rmc-trait-russian-language-desc = Вы можете свободно говорить на этом языке.
 
-rmc-trait-german-language-name = Транслит Умпорской Федерации
+rmc-trait-german-language-name = Немецкий язык
 rmc-trait-german-language-desc = Вы можете свободно говорить на этом языке.
 
-rmc-trait-scandinavian-language-name = Фронтирский диалект
+rmc-trait-scandinavian-language-name = Скандинавский язык
 rmc-trait-scandinavian-language-desc = Вы можете свободно говорить на этом языке.
 
 rmc-trait-group-languages = Языки

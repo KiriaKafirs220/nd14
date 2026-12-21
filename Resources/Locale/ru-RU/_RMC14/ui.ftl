@@ -52,7 +52,7 @@ rmc-ui-link-discord-account-already-linked = [bold]Ваш аккаунт уже 
 rmc-ui-link-discord-account-open-channel = Открыть канал
 rmc-ui-named-items = Именные предметы
 rmc-ui-named-items-displayed-as =
-    Будет отображаться как, например, штурмовая винтовка M54C «Ваше Имя».
+    Будет отображаться как, например, штурмовая винтовка «Ваше Имя».
         Убедитесь, что выбранное имя не нарушает правила сервера.
         Если не уверены — спросите в AHelp! (F1)
 rmc-ui-named-primary-gun = Название основного оружия

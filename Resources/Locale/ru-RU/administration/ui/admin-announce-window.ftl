@@ -9,6 +9,6 @@ admin-announce-keep-open = Держать открытым
 admin-announce-color-placeholder = Цвет (HEX)
 admin-announce-sound-placeholder = Путь к звуку
 admin-announce-sender-placeholder = Подпись отправителя
-admin-announce-sender-default = Верховное командование ККМП ОПЗ
+admin-announce-sender-default = Верховное командование КМП США
 cmd-announceui-desc = Открывает интерфейс меню объявлений.
 cmd-announceui-help = Использование: announceui

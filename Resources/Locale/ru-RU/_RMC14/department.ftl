@@ -1,15 +1,15 @@
 # command
 department-CMCommand = Командование
-cm-department-Command-description = Командование - это мозг корабля ККМП, руководящий и координирующий действия отрядов и прочего вспомогательного персонала корабля для борьбы и победы над Ксеноморфами.
+cm-department-Command-description = Командование - это мозг корабля КМП, руководящий и координирующий действия отрядов и прочего вспомогательного персонала корабля для борьбы и победы над Ксеноморфами.
 # military police
 department-CMMilitaryPolice = Военная полиция
-cm-department-MilitaryPolice-description = Обеспечьте соблюдение Закона ККМП. Задерживайте нарушителей. Следите за безопасностью корабельного персонала.
+cm-department-MilitaryPolice-description = Обеспечьте соблюдение Закона КМП. Задерживайте нарушителей. Следите за безопасностью корабельного персонала.
 # requisitions
 department-CMRequisitions = Снабжение
 cm-department-Requisitions-description = Выдавайте припасы морским пехотинцам.
 # marines
 department-CMSquad = Морская пехота
-cm-department-Marine-description = Они представляют собой основную ударную силу ОПЗ, и высаживаются на планеты для борьбы со всевозможными опасностями по всему сектору Янгель.
+cm-department-Marine-description = Они представляют собой основную ударную силу США, и высаживаются на планеты для борьбы со всевозможными опасностями по всему сектору Янгель.
 # engineering
 department-CMEngineering = Инженерия
 cm-department-Engineering-description = Ваша работа заключается в поддержании силовой установки корабля в рабочем состоянии.

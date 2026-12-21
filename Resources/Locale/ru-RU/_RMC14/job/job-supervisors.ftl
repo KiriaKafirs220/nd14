@@ -1,11 +1,11 @@
-cm-job-supervisors-we-ya = корпоративному офису компании Vitezstvi
+cm-job-supervisors-we-ya = корпоративному офису компании Вейланд-Ютани
 cm-job-supervisors-aso = офицеру флота
 cm-job-supervisors-co = командующему офицеру
 rmc-job-supervisors-commander = действующему Командиру
 cm-job-supervisors-cmo = офицеру медицинской службы
 cm-job-supervisors-ares = АРЕСу и АПОЛЛОНу
 cm-job-supervisors-po = пилотам десантных кораблей
-cm-job-supervisors-marine-high-command = верховному командованию ККМП
+cm-job-supervisors-marine-high-command = верховному командованию КМП
 cm-job-supervisors-cmp = начальнику военной полиции
 cm-job-supervisors-qm = квартирмейстеру
 cm-job-supervisors-ce = главному инженеру

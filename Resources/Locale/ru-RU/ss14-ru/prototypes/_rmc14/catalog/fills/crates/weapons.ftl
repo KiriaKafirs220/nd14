@@ -1,6 +1,6 @@
-ent-RMCCrateM54CMK1 = ящик винтовки M54C MK1 (x2 mk1, x2 магазина)
+ent-RMCCrateM54CMK1 = ящик винтовки M41A MK1 (x2 mk1, x2 магазина)
     .desc = { ent-RMCCrateWeapons.desc }
-ent-RMCCrateM54CE2 = ящик M54CE2 HAR (x2 HAR, x2 коробки патронов)
+ent-RMCCrateM54CE2 = ящик M41AE2 HAR (x2 HAR, x2 коробки патронов)
     .desc = { ent-RMCCrateWeapons.desc }
 ent-RMCCrateMK80 = ящик пистолета MK80 (x2)
     .desc = { ent-RMCCrateWeapons.desc }
