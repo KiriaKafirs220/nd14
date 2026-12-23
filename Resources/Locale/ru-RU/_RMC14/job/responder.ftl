@@ -31,8 +31,8 @@ rmc-job-prefix-clf-responder = ИНФО
 rmc-job-name-spp-responder = Радист СПН
 rmc-job-description-spp-responder = "Вы дествуете от имени Секториального Командования СПН и отвечаете на факсы, предназначенные для высшего ешелона СПН."
 #TSE fax responder
-rmc-job-name-tse-responder = Офицер Коммуникаций Империи Миртана
-rmc-job-description-tse-responder = "Вы действуете от имени Империи Миртана и отвечаете на факсы, отправленные вонному Атташе империи."
+rmc-job-name-tse-responder = Офицер Коммуникаций ИТМ
+rmc-job-description-tse-responder = "Вы действуете от имени ИТМ и отвечаете на факсы, отправленные вонному Атташе империи."
 #CMB fax responder
 rmc-job-name-cmb-responder = Офицер-Связист БКМ
 rmc-job-description-cmb-responder = "Вы - диспетчер Космического Участка Бюро Колониальных Маршалов, отвечайте на факсы отталиваясь от этого."

@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidRoyalMarinesCommando = стрелок Империи Миртана роль призрака
+ent-RMCRandomHumanoidRoyalMarinesCommando = стрелок ИТМ роль призрака
     .suffix = Спавнер, Игрок, Дружелюбный
     .desc = { "" }

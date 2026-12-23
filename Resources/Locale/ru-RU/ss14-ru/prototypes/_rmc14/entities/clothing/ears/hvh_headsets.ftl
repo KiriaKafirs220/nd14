@@ -1,12 +1,12 @@
 ent-RMCHeadsetHvHWeYaPMC = гарнитура Вейланд-Ютани
     .desc = Специальная гарнитура, используемая персоналом компании.
-    .suffix = Vi, ЧВК, HvH
+    .suffix = Вейланд-Ютани, ЧВК, HvH
 ent-RMCHeadsetHvHWeYaPMCMedic = гарнитура ЧВК (МЕД)
     .desc = { ent-RMCHeadsetHvHWeYaPMC.desc }
 ent-RMCHeadsetHvHWeYaPMCEngineer = гарнитура ЧВК (ИНЖ)
     .desc = { ent-RMCHeadsetHvHWeYaPMC.desc }
 ent-RMCHeadsetHvHWeYaPMCLeader = гарнитура ЧВК (КМД)
     .desc = { ent-RMCHeadsetHvHWeYaPMC.desc }
-ent-RMCHeadsetHvHWeYaPMCCommando = гарнитура коммандос VI
+ent-RMCHeadsetHvHWeYaPMCCommando = гарнитура коммандос Ве-Ю
     .desc = Специальная гарнитура тех, о ком не напишут в газетах.
-    .suffix = Vi, Коммандос ЧВК, HvH
+    .suffix = Вейланд-Ютани, Коммандос ЧВК, HvH
