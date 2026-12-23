@@ -1,5 +1,5 @@
 ent-RMCHeadsetDistressICBLiaison = гарнитура связного БМТ
-    .suffix = Vi, Колония
+    .suffix = Вейланд-Ютани, Колония
     .desc = { ent-RMCHeadsetLiaison.desc }
 ent-CMHeadsetCBRN = гарнитура РХБЗ
     .desc = Гарнитура, выдаваемая морпехам подразделений РХБЗ.

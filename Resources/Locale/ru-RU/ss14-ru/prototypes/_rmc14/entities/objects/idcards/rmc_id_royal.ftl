@@ -1,10 +1,10 @@
 ent-FactionRoyalMarines = { "" }
     .desc = { "" }
-ent-RMCIDRoyalMarines = жетон пехотинца Империи Миртана
+ent-RMCIDRoyalMarines = жетон пехотинца ИТМ
     .desc = { ent-CMIDCardStandardDogtag.desc }
 ent-RMCIDRoyalMarinesHidden = { ent-RMCIDCardStandardDogtagHidden }
     .desc = { ent-RMCIDCardStandardDogtagHidden.desc }
-ent-RMCIDCardGoldRoyalMarines = ID-карта командующего пехоты Империи Миртана
+ent-RMCIDCardGoldRoyalMarines = ID-карта командующего пехоты ИТМ
     .desc = { ent-CMIDCardGold.desc }
 ent-RMCIDRoyalMarinesCommando = жетон коммандос
     .desc = { ent-RMCIDRoyalMarines.desc }

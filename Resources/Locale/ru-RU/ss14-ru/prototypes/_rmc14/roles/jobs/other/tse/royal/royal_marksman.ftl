@@ -1,3 +1,3 @@
-ent-RMCRandomHumanoidRoyalMarinesMarksman = снайпер Империи Миртана роль призрака
+ent-RMCRandomHumanoidRoyalMarinesMarksman = снайпер ИТМ роль призрака
     .suffix = Спавнер, Игрок, Дружелюбный
     .desc = { "" }

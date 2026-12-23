@@ -7,4 +7,4 @@ rmc-armor-not-cmp-jumpsuit = Вы не можете носить это без �
 rmc-armor-not-pmc-jumpsuit = Вы не можете носить это без полевой формы ЧВК.
 rmc-armor-not-spp-jumpsuit = Вы не можете носить это без полевой формы СПН.
 rmc-armor-not-cmb-jumpsuit = Вы не можете носить это без униформы БКМ.
-rmc-armor-not-tse-jumpsuit = Вы не можете носить это без униформы Империи Миртана.
+rmc-armor-not-tse-jumpsuit = Вы не можете носить это без униформы ИТМ.
